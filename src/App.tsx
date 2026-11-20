@@ -140,11 +140,15 @@ function App() {
   if (window.location.pathname === '/opinion') {
     return <PublicReview />
   }
-  if (
-    window.location.pathname === '/reservar' ||
-    isInTheCutSubdomain
-  ) {
+  if (window.location.pathname === '/reservar') {
     return <PublicBooking />
+  }
+
+  if (
+    isInTheCutSubdomain &&
+    window.location.pathname === '/'
+  ) {
+    return <BarbershopLanding />
   }
 
 
