@@ -194,3 +194,17 @@
     font-size: 28px;
   }
 }
+
+.social-back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #8c8984;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.social-back-link:hover {
+    color: #eee7dc;
+}

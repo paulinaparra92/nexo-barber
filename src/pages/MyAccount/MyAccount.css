@@ -227,6 +227,7 @@
     font-size: 28px;
   }
 }
+
 /* ===========================
    PERFIL
 =========================== */
@@ -316,4 +317,49 @@
 
 .avatar-upload-button:hover {
   border-color: var(--color-primary);
+}
+
+.my-account-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.my-account-gallery-grid>div {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.my-account-gallery-grid img,
+.my-account-gallery-grid video {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.gallery-item-actions button {
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.gallery-item-actions button:hover {
+  opacity: 0.82;
 }

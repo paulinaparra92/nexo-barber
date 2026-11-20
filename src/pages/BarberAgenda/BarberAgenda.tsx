@@ -7,6 +7,7 @@ import AgendaSummary from '../../components/ui/AgendaSummary/AgendaSummary'
 import { getActiveBarbers } from '../../services/barberService'
 import './BarberAgenda.css'
 import { updateAppointmentStatus } from '../../services/appointmentService'
+import { supabase } from '../../lib/supabase'
 
 type BarberAgendaProps = {
   currentBarberName: string
@@ -26,6 +27,9 @@ function BarberAgenda({
   const [barbers, setBarbers] = useState<any[]>([])
   const [selectedBarber, setSelectedBarber] = useState(currentBarberName)
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null)
+  const [isCreatingReviewInvitation, setIsCreatingReviewInvitation] =
+    useState(false)
+  const reviewInvitationInProgress = useRef(false)
   const selectedAppointment = appointments.find(
     (appointment) => appointment.id === selectedAppointmentId
   )
@@ -63,6 +67,80 @@ function BarberAgenda({
   }, [selectedBarber, selectedDate])
 
 
+  async function handleCreateReviewInvitation() {
+    if (!selectedAppointmentId) return
+    if (reviewInvitationInProgress.current) return
+
+    const appointment = appointments.find(
+      (item) => item.id === selectedAppointmentId
+    )
+
+    if (!appointment || appointment.status !== 'completed') {
+      alert('Solo puedes invitar a clientes con citas finalizadas.')
+      return
+    }
+
+    const phone = String(appointment.whatsapp ?? '').replace(/\D/g, '')
+
+    if (
+      phone.length !== 10 &&
+      !(phone.length === 12 && phone.startsWith('52'))
+    ) {
+      alert('Esta cita no tiene un número de WhatsApp válido.')
+      return
+    }
+
+    reviewInvitationInProgress.current = true
+    setIsCreatingReviewInvitation(true)
+
+    const whatsappWindow = window.open('about:blank', '_blank')
+
+    if (!whatsappWindow) {
+      reviewInvitationInProgress.current = false
+      setIsCreatingReviewInvitation(false)
+      alert('El navegador bloqueó WhatsApp. Permite las ventanas emergentes e inténtalo nuevamente.')
+      return
+    }
+
+    try {
+      const { data: token, error } = await supabase.rpc(
+        'create_review_invitation',
+        {
+          p_appointment_id: selectedAppointmentId,
+        }
+      )
+
+      if (error || typeof token !== 'string') {
+        throw error ?? new Error('No se recibió un token válido')
+      }
+
+      const reviewUrl =
+        `https://inthecut.nexobarber.app/opinion?token=${encodeURIComponent(token)}`
+
+      const fullNumber =
+        phone.length === 10 ? `52${phone}` : phone
+
+      const message =
+        `¡Hola, ${appointment.client_name}! 💈\n\n` +
+        `Gracias por visitarnos en In The Cut.\n\n` +
+        `Nos encantaría conocer tu opinión sobre nuestro servicio. ⭐\n\n` +
+        `Puedes dejarnos tu reseña aquí:\n${reviewUrl}\n\n` +
+        `¡Muchas gracias por tu confianza!`
+
+      const whatsappUrl =
+        `https://wa.me/${fullNumber}?text=${encodeURIComponent(message)}`
+
+      whatsappWindow.location.replace(whatsappUrl)
+
+    } catch (error) {
+      whatsappWindow.close()
+      console.error('Error al generar invitación:', error)
+      alert('No fue posible generar la invitación a reseña.')
+    } finally {
+      reviewInvitationInProgress.current = false
+      setIsCreatingReviewInvitation(false)
+    }
+  }
   async function handleCompleteAppointment() {
     if (!selectedAppointmentId) return
 
@@ -359,6 +437,19 @@ Síguenos en nuestras redes:
             )}
 
             <div className="appointment-actions">
+              {selectedAppointment.status === 'completed' &&
+                selectedAppointment.whatsapp && (
+                  <button
+                    type="button"
+                    className="whatsapp-button"
+                    onClick={handleCreateReviewInvitation}
+                    disabled={isCreatingReviewInvitation}
+                  >
+                    {isCreatingReviewInvitation
+                      ? 'Generando invitación...'
+                      : 'Enviar invitación a reseña'}
+                  </button>
+                )}
               {selectedAppointment.whatsapp && (
                 <button
                   type="button"

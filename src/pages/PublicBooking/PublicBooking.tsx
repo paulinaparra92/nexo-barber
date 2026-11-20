@@ -686,6 +686,17 @@ function PublicBooking() {
 
   return (
     <main className="page public-booking-page">
+      {step === 'barber' && (
+        <button
+          type="button"
+          className="booking-back-button"
+          onClick={() => {
+            window.location.href = '/landing'
+          }}
+        >
+          ← Volver
+        </button>
+      )}
 
       <header className="itc-booking-header">
         <div className="itc-monogram">

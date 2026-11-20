@@ -8,6 +8,7 @@ import BarberAgenda from './pages/BarberAgenda/BarberAgenda'
 import NewAppointment from './pages/NewAppointment/NewAppointment'
 import './App.css'
 import PublicBooking from './pages/PublicBooking/PublicBooking'
+import PublicReview from './pages/PublicReview/PublicReview'
 import SocialLinks from './pages/SocialLinks/SocialLinks'
 import MyAccount from './pages/MyAccount/MyAccount'
 import { supabase } from './lib/supabase'
@@ -15,6 +16,10 @@ import BarberManagement from './pages/BarberManagement/BarberManagement'
 import Privacy from './pages/Privacy/Privacy'
 import Terms from './pages/Terms/Terms'
 import Home from './pages/Home/Home'
+import BarbershopLanding from './pages/BarbershopLanding/BarbershopLanding'
+import Works from './pages/Works/Works'
+import PageSettings from './pages/PageSettings/PageSettings'
+import ReviewManagement from './pages/ReviewManagement/ReviewManagement'
 
 type Profile = {
   role: 'partner' | 'barber'
@@ -36,7 +41,9 @@ function App() {
     'agenda' |
     'newAppointment' |
     'myAccount' |
-    'barberManagement'
+    'barberManagement' |
+    'pageSettings' |
+    'reviewManagement'
   >('agenda')
   const [newAppointmentDate, setNewAppointmentDate] = useState<string | null>(null)
   const [editingAppointmentId, setEditingAppointmentId] =
@@ -118,18 +125,28 @@ function App() {
     return <Privacy />
   }
   if (window.location.pathname === '/terms') {
-  return <Terms />
-}
-if (window.location.pathname === '/home') {
-  return <Home />
-}
+    return <Terms />
+  }
+  if (window.location.pathname === '/home') {
+    return <Home />
+  }
 
+  if (window.location.pathname === '/landing') {
+    return <BarbershopLanding />
+  }
+  if (window.location.pathname === '/trabajos') {
+    return <Works />
+  }
+  if (window.location.pathname === '/opinion') {
+    return <PublicReview />
+  }
   if (
     window.location.pathname === '/reservar' ||
     isInTheCutSubdomain
   ) {
     return <PublicBooking />
   }
+
 
   if (!profile) {
     return <Login onLoginSuccess={handleLoginSuccess} />
@@ -198,6 +215,28 @@ if (window.location.pathname === '/home') {
               </button>
             )}
 
+            {profile.role === 'partner' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setView('pageSettings')
+                  setAccountMenuOpen(false)
+                }}
+              >
+                Configuración de página
+              </button>
+            )}
+            {profile.role === 'partner' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setView('reviewManagement')
+                  setAccountMenuOpen(false)
+                }}
+              >
+                ⭐ Administrar reseñas
+              </button>
+            )}
             <div className="user-menu-divider" />
 
             <button
@@ -255,6 +294,14 @@ if (window.location.pathname === '/home') {
 
       {view === 'barberManagement' && (
         <BarberManagement
+          onBack={() => setView('agenda')}
+        />
+      )}
+      {view === 'pageSettings' && (
+        <PageSettings />
+      )}
+      {view === 'reviewManagement' && profile.role === 'partner' && (
+        <ReviewManagement
           onBack={() => setView('agenda')}
         />
       )}

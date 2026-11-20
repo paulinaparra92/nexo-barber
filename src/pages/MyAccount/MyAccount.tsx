@@ -19,6 +19,10 @@ type MyAccountProps = {
     onAvatarUpdated?: (url: string) => void
 }
 
+
+
+
+
 function MyAccount({
     onBack,
     barberName,
@@ -37,9 +41,12 @@ function MyAccount({
     const [connectingGoogle, setConnectingGoogle] = useState(false)
     const [googleCalendarConnected, setGoogleCalendarConnected] =
         useState(false)
-
     const [loadingGoogleCalendar, setLoadingGoogleCalendar] =
         useState(false)
+
+
+    
+
 
 
 
@@ -114,6 +121,8 @@ function MyAccount({
             cleanUrl
         )
     }, [])
+
+    
 
     async function handleChangePassword() {
         setMessage('')
@@ -352,6 +361,8 @@ function MyAccount({
                         disabled={uploadingAvatar}
                     />
                 </label>
+
+
             </section>
 
 
@@ -442,6 +453,9 @@ function MyAccount({
                     )}
                 </section>
             )}
+
+
+            
 
 
 

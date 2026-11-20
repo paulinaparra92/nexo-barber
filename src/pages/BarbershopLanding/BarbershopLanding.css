@@ -1,0 +1,659 @@
+.barbershop-landing {
+  --itc-black: #0b0c0c;
+  --itc-cream: #eee7dc;
+  --itc-muted: #8c8984;
+  --itc-border: #dedbd6;
+
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--itc-black);
+color: var(--itc-cream);
+}
+
+.barbershop-hero {
+  min-height: 100vh;
+  padding: 28px 18px 36px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.barbershop-hero-logo {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin-bottom: 28px;
+}
+
+.barbershop-hero-location {
+  margin: 0 0 14px;
+
+  color: var(--itc-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.barbershop-hero-title {
+  margin: 0;
+
+  max-width: 330px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 10vw, 48px);
+  font-weight: 500;
+  line-height: 1.02;
+
+  color: var(--itc-cream);
+}
+
+.barbershop-hero-text {
+  margin: 16px 0 0;
+
+  max-width: 320px;
+
+  color: var(--itc-muted);
+
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.barbershop-hero-button {
+  width: 100%;
+  min-height: 58px;
+
+  margin-top: 32px;
+  padding: 15px 18px;
+
+  border: 1px solid var(--itc-cream);
+  border-radius: 0;
+
+  background: var(--itc-cream);
+  color: var(--itc-black);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.barbershop-hero-button:hover {
+  background: #ffffff;
+}
+
+.barbershop-hero-button:active {
+  transform: scale(0.99);
+}
+
+.barbershop-work {
+  padding: 52px 18px 56px;
+
+  background: #f8f6f1;
+  color: var(--itc-black);
+}
+
+.barbershop-section-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--itc-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.barbershop-section-title {
+  margin: 0;
+
+  max-width: 330px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 8vw, 40px);
+  font-weight: 500;
+  line-height: 1.05;
+
+  color: var(--itc-black);
+}
+
+.barbershop-section-text {
+  margin: 16px 0 0;
+
+  max-width: 320px;
+
+  color: var(--itc-muted);
+
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.barbershop-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+
+  margin-top: 30px;
+}
+
+.barbershop-work-item {
+  position: relative;
+
+  min-height: 190px;
+
+  display: flex;
+  align-items: flex-end;
+
+  padding: 14px;
+  box-sizing: border-box;
+
+  background: #dedbd6;
+  overflow: hidden;
+}
+
+.barbershop-work-featured {
+  grid-column: 1 / -1;
+  min-height: 330px;
+}
+
+.barbershop-work-item span {
+  position: relative;
+  z-index: 1;
+
+  color: var(--itc-black);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.barbershop-work-media {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.35s ease;
+}
+
+.barbershop-work-item:hover .barbershop-work-media {
+  transform: scale(1.02);
+}
+
+.barbershop-work-more {
+  width: 100%;
+
+  margin-top: 24px;
+  padding: 14px 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--itc-border);
+
+  color: var(--itc-black);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.barbershop-work-more span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.barbershop-work-more:hover {
+  color: #3a3937;
+}
+
+.barbershop-reviews {
+  padding: 54px 18px 60px;
+
+  background: var(--itc-black);
+  color: var(--itc-cream);
+}
+
+.barbershop-reviews .barbershop-section-eyebrow {
+  color: rgba(238, 231, 220, 0.55);
+}
+
+.barbershop-reviews .barbershop-section-title {
+  color: var(--itc-cream);
+}
+
+.barbershop-reviews .barbershop-section-text {
+  color: rgba(238, 231, 220, 0.62);
+}
+
+.barbershop-review-card {
+  margin-top: 32px;
+  padding: 26px 0;
+
+  border-top: 1px solid rgba(238, 231, 220, 0.18);
+  border-bottom: 1px solid rgba(238, 231, 220, 0.18);
+}
+
+.barbershop-review-stars {
+  margin-bottom: 20px;
+
+  color: var(--itc-cream);
+
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.barbershop-review-quote {
+  margin: 0;
+
+  color: var(--itc-cream);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.barbershop-review-author {
+  margin-top: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.barbershop-review-author strong {
+  color: var(--itc-cream);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.barbershop-review-author span {
+  color: rgba(238, 231, 220, 0.5);
+
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.barbershop-review-navigation {
+  margin-top: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.barbershop-review-navigation > span {
+  width: 6px;
+  height: 6px;
+
+  display: block;
+
+  border: 1px solid rgba(238, 231, 220, 0.45);
+  border-radius: 50%;
+}
+
+.barbershop-review-navigation > span.active {
+  background: var(--itc-cream);
+  border-color: var(--itc-cream);
+}
+
+.barbershop-review-navigation button {
+  margin-left: auto;
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+
+  color: var(--itc-cream);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.barbershop-review-navigation button:hover {
+  opacity: 0.7;
+}
+
+.barbershop-review-action {
+  width: 100%;
+
+  margin-top: 28px;
+  padding: 16px 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(238, 231, 220, 0.18);
+
+  color: var(--itc-cream);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.barbershop-review-action span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.barbershop-review-action:hover {
+  opacity: 0.75;
+}
+
+.barbershop-team {
+  padding: 54px 18px 60px;
+
+  background: #f8f6f1;
+  color: var(--itc-black);
+}
+
+.barbershop-team .barbershop-section-eyebrow {
+  color: var(--itc-muted);
+}
+
+.barbershop-team .barbershop-section-title {
+  color: var(--itc-black);
+}
+
+.barbershop-team .barbershop-section-text {
+  color: var(--itc-muted);
+}
+
+.barbershop-team-grid {
+  margin-top: 30px;
+}
+
+.barbershop-barber-card {
+  background: transparent;
+}
+
+.barbershop-barber-photo {
+  height: 420px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dedbd6;
+
+  color: var(--itc-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.barbershop-barber-info {
+  padding: 18px 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.barbershop-barber-label {
+  display: block;
+  margin-bottom: 6px;
+
+  color: var(--itc-muted);
+
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.barbershop-barber-info h3 {
+  margin: 0;
+
+  color: var(--itc-black);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.barbershop-barber-arrow {
+  color: var(--itc-black);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1;
+}
+.barbershop-barber-photo img {
+  width: 100%;
+  height: 420px;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center 35%;
+}
+.barbershop-barber-book {
+  margin-left: auto;
+  padding: 8px 0 8px 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: transparent;
+  border: 0;
+
+  color: var(--itc-black);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.barbershop-barber-book span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.barbershop-barber-book:hover {
+  opacity: 0.6;
+}
+
+.barbershop-contact {
+  padding: 54px 18px 58px;
+
+  background: var(--itc-black);
+  color: var(--itc-cream);
+}
+
+.barbershop-contact .barbershop-section-eyebrow {
+  color: rgba(238, 231, 220, 0.55);
+}
+
+.barbershop-contact .barbershop-section-title {
+  color: var(--itc-cream);
+}
+
+.barbershop-contact .barbershop-section-text {
+  color: rgba(238, 231, 220, 0.62);
+}
+
+.barbershop-contact-links {
+  margin-top: 32px;
+  border-top: 1px solid rgba(238, 231, 220, 0.18);
+}
+
+.barbershop-contact-links button {
+  width: 100%;
+  padding: 17px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(238, 231, 220, 0.18);
+
+  color: var(--itc-cream);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.barbershop-contact-links button span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.barbershop-contact-links button:hover {
+  opacity: 0.7;
+}
+
+.barbershop-footer {
+  padding: 26px 18px 30px;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+
+  background: var(--itc-black);
+  border-top: 1px solid rgba(238, 231, 220, 0.12);
+
+  color: var(--itc-cream);
+}
+
+.barbershop-footer > span {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.barbershop-footer > span:nth-child(2) {
+  color: rgba(238, 231, 220, 0.5);
+}
+
+.barbershop-footer-bottom {
+  grid-column: 1 / -1;
+
+  margin-top: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.barbershop-footer-bottom p {
+  margin: 0;
+
+  color: rgba(238, 231, 220, 0.4);
+
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.barbershop-footer-bottom button {
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  background: transparent;
+  border: 0;
+
+  color: rgba(238, 231, 220, 0.55);
+
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.barbershop-footer-bottom button span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.barbershop-footer-bottom button:hover {
+  color: var(--itc-cream);
+}
+
+.barbershop-barber-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--itc-black);
+}
+
+.barbershop-barber-placeholder span {
+  color: var(--itc-cream);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
