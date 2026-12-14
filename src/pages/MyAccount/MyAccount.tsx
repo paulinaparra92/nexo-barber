@@ -4,6 +4,9 @@ import './MyAccount.css'
 import { getBarberHours } from '../../services/barberHoursService'
 
 
+const GOOGLE_CALENDAR_IVAN_BARBER_ID = 'b9903093-e9e7-4807-af0a-8adf32919a1c'
+const GOOGLE_CALENDAR_TEST_BARBER_ID = '64234f79-05a7-4901-a9ca-213c3e4a58ff'
+
 type BarberHour = {
     id: string
     weekday: number
@@ -38,6 +41,9 @@ function MyAccount({
     const [uploadingAvatar, setUploadingAvatar] = useState(false)
     const [barberHours, setBarberHours] = useState<BarberHour[]>([])
     const [loadingHours, setLoadingHours] = useState(false)
+    const isGoogleCalendarTestPilot = barberId === GOOGLE_CALENDAR_TEST_BARBER_ID
+    const isGoogleCalendarIvan = barberId === GOOGLE_CALENDAR_IVAN_BARBER_ID
+    const usesGoogleCalendarPilot = isGoogleCalendarTestPilot || isGoogleCalendarIvan
     const [connectingGoogle, setConnectingGoogle] = useState(false)
     const [googleCalendarConnected, setGoogleCalendarConnected] =
         useState(false)
@@ -77,20 +83,37 @@ function MyAccount({
     }, [barberId])
 
     useEffect(() => {
+        let current = true
+        let statusRequest = 0
+
+        function refreshGoogleCalendarStatus() {
+            const request = ++statusRequest
+            void loadGoogleCalendarStatus(() => current && request === statusRequest)
+        }
+
         async function loadMyAccountData() {
             if (!barberId) return
 
             setLoadingHours(true)
-
             const hours = await getBarberHours(barberId)
+            if (!current) return
 
             setBarberHours(hours)
             setLoadingHours(false)
 
-            await loadGoogleCalendarStatus()
+            refreshGoogleCalendarStatus()
         }
 
-        loadMyAccountData()
+        void loadMyAccountData()
+
+        if (barberId === GOOGLE_CALENDAR_TEST_BARBER_ID || barberId === GOOGLE_CALENDAR_IVAN_BARBER_ID) {
+            window.addEventListener('focus', refreshGoogleCalendarStatus)
+        }
+
+        return () => {
+            current = false
+            window.removeEventListener('focus', refreshGoogleCalendarStatus)
+        }
     }, [barberId])
 
 
@@ -265,14 +288,29 @@ function MyAccount({
     async function handleConnectGoogleCalendar() {
         setError('')
         setMessage('')
+        const pilotWindow = usesGoogleCalendarPilot
+            ? window.open('about:blank', '_blank')
+            : null
+
+        if (usesGoogleCalendarPilot && !pilotWindow) {
+            setError('Permite la ventana emergente para conectar Google Calendar.')
+            return
+        }
+
+        if (pilotWindow) pilotWindow.opener = null
         setConnectingGoogle(true)
 
         const { data, error: functionError } =
             await supabase.functions.invoke(
-                'google-calendar-connect'
+                isGoogleCalendarIvan
+                    ? 'google-calendar-ivan-primary-connect'
+                    : isGoogleCalendarTestPilot
+                      ? 'google-calendar-test-pilot-connect'
+                      : 'google-calendar-connect'
             )
 
         if (functionError || !data?.authorizationUrl) {
+            pilotWindow?.close()
             console.error(
                 'Error al conectar Google Calendar:',
                 functionError
@@ -285,20 +323,37 @@ function MyAccount({
             return
         }
 
+        if (pilotWindow) {
+            setConnectingGoogle(false)
+
+            if (pilotWindow.closed) {
+                setError('Vuelve a abrir la ventana para conectar Google Calendar.')
+                return
+            }
+
+            pilotWindow.location.replace(data.authorizationUrl)
+            return
+        }
+
         window.location.href = data.authorizationUrl
     }
 
 
-    async function loadGoogleCalendarStatus() {
+    async function loadGoogleCalendarStatus(isCurrent: () => boolean) {
         if (!barberId) return
 
         setLoadingGoogleCalendar(true)
 
         const { data, error } =
             await supabase.functions.invoke(
-                'google-calendar-status'
+                isGoogleCalendarIvan
+                    ? 'google-calendar-ivan-primary-status'
+                    : isGoogleCalendarTestPilot
+                      ? 'google-calendar-test-pilot-status'
+                      : 'google-calendar-status'
             )
 
+        if (!isCurrent()) return
         setLoadingGoogleCalendar(false)
 
         if (error) {
