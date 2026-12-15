@@ -6,7 +6,13 @@ import TimeSlot from '../../components/ui/TimeSlot'
 import { createPublicAppointment } from '../../services/appointmentService'
 import { useEffect, useState } from 'react'
 import { getActiveServices } from '../../services/serviceService'
-import { getTodayLabel, getTomorrowLabel, } from '../../utils/date'
+import {
+  formatBookingDate,
+  getBookingClock,
+  getNextBookingDate,
+  isFutureBookingSlot,
+  useBookingClock,
+} from '../../utils/bookingTime'
 import { getActiveTimeSlots } from '../../services/timeSlotService'
 import { formatTimeLabel } from '../../utils/time'
 import { getPublicBookedTimes } from '../../services/availabilityService'
@@ -18,17 +24,13 @@ import './PublicBooking.css'
 import itcMonogram from '../../assets/itc-monogram.png'
 
 
-function getLocalDateString(date: Date) {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-
-  return `${year}-${month}-${day}`
-}
-
 function PublicBooking() {
+  const bookingClock = useBookingClock()
+  const today = bookingClock.date
+  const tomorrow = getNextBookingDate(today)
   const [step, setStep] = useState<PublicBookingStep>('barber')
   const [selectedDate, setSelectedDate] = useState('')
+  const [appointmentDate, setAppointmentDate] = useState('')
   const [selectedService, setSelectedService] = useState('')
   const [selectedBarber, setSelectedBarber] = useState('')
   const [selectedTime, setSelectedTime] = useState('')
@@ -75,7 +77,7 @@ function PublicBooking() {
     if (
       !selectedBarber ||
       !selectedService ||
-      !selectedDate ||
+      !appointmentDate ||
       !selectedTime
     ) {
       setFormError(
@@ -95,27 +97,12 @@ function PublicBooking() {
       return
     }
 
-    const today = new Date()
-    let formattedDate = ''
-
-    if (selectedDate === 'Hoy') {
-      formattedDate = getLocalDateString(today)
+    if (!isFutureBookingSlot(appointmentDate, selectedTime)) {
+      setFormError('Ese horario ya pasó. Elige otro horario disponible.')
+      setSelectedTime('')
+      setStep('time')
+      return
     }
-
-    if (selectedDate === 'Mañana') {
-      const tomorrow = new Date(today)
-      tomorrow.setDate(today.getDate() + 1)
-
-      formattedDate = getLocalDateString(tomorrow)
-    }
-
-    if (selectedDate === 'Elegir otra fecha') {
-      formattedDate = customDate
-    }
-
-
-
-
 
     setSavingBooking(true)
 
@@ -125,7 +112,7 @@ function PublicBooking() {
       service: selectedService,
       barber: selectedBarber,
       barber_id: selectedBarberData.id,
-      appointment_date: formattedDate,
+      appointment_date: appointmentDate,
       appointment_time: selectedTime,
       price: selectedPrice,
     })
@@ -159,7 +146,7 @@ function PublicBooking() {
               barberName: selectedBarberData.name,
               clientName: customerName,
               service: selectedService,
-              appointmentDate: formattedDate,
+              appointmentDate,
               appointmentTime: selectedTime,
               whatsapp,
             },
@@ -234,32 +221,8 @@ function PublicBooking() {
       if (
         step !== 'time' ||
         !selectedBarber ||
-        !selectedDate
+        !appointmentDate
       ) {
-        return
-      }
-
-      let appointmentDate = ''
-
-      const today = new Date()
-
-      if (selectedDate === 'Hoy') {
-        appointmentDate = getLocalDateString(today)
-      }
-
-      if (selectedDate === 'Mañana') {
-        const tomorrow = new Date(today)
-        tomorrow.setDate(today.getDate() + 1)
-
-        appointmentDate =
-          getLocalDateString(tomorrow)
-      }
-
-      if (selectedDate === 'Elegir otra fecha') {
-        appointmentDate = customDate
-      }
-
-      if (!appointmentDate) {
         return
       }
 
@@ -286,8 +249,7 @@ function PublicBooking() {
     loadBookedTimes()
   }, [
     step,
-    selectedDate,
-    customDate,
+    appointmentDate,
     selectedBarber,
     barbers,
   ])
@@ -308,29 +270,7 @@ function PublicBooking() {
 
   useEffect(() => {
     async function loadDaySchedule() {
-      if (step !== 'time' || !selectedDate) {
-        return
-      }
-
-      const today = new Date()
-      let appointmentDate = ''
-
-      if (selectedDate === 'Hoy') {
-        appointmentDate = getLocalDateString(today)
-      }
-
-      if (selectedDate === 'Mañana') {
-        const tomorrow = new Date(today)
-        tomorrow.setDate(today.getDate() + 1)
-
-        appointmentDate = getLocalDateString(tomorrow)
-      }
-
-      if (selectedDate === 'Elegir otra fecha') {
-        appointmentDate = customDate
-      }
-
-      if (!appointmentDate) {
+      if (step !== 'time' || !appointmentDate) {
         return
       }
 
@@ -352,8 +292,7 @@ function PublicBooking() {
     loadDaySchedule()
   }, [
     step,
-    selectedDate,
-    customDate,
+    appointmentDate,
     selectedBarber,
     barbers,
   ])
@@ -368,18 +307,14 @@ function PublicBooking() {
 
       if (!selectedBarberData?.id) return
 
-      const today = new Date()
-      const tomorrow = new Date()
-      tomorrow.setDate(tomorrow.getDate() + 1)
-
       const [todaySchedule, tomorrowSchedule] =
         await Promise.all([
           getScheduleForDate(
-            getLocalDateString(today),
+            today,
             selectedBarberData.id
           ),
           getScheduleForDate(
-            getLocalDateString(tomorrow),
+            tomorrow,
             selectedBarberData.id
           ),
         ])
@@ -389,41 +324,9 @@ function PublicBooking() {
     }
 
     loadQuickDateAvailability()
-  }, [selectedBarber, barbers])
+  }, [selectedBarber, barbers, today, tomorrow])
 
-
-  const formattedSelectedDate = (() => {
-    if (!selectedDate) return ''
-
-    const today = new Date()
-    let dateValue = ''
-
-    if (selectedDate === 'Hoy') {
-      dateValue = getLocalDateString(today)
-    }
-
-    if (selectedDate === 'Mañana') {
-      const tomorrow = new Date(today)
-      tomorrow.setDate(today.getDate() + 1)
-
-      dateValue = getLocalDateString(tomorrow)
-    }
-
-    if (selectedDate === 'Elegir otra fecha') {
-      dateValue = customDate
-    }
-
-    if (!dateValue) return ''
-
-    return new Date(`${dateValue}T12:00:00`).toLocaleDateString(
-      'es-MX',
-      {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-      }
-    )
-  })()
+  const formattedSelectedDate = appointmentDate ? formatBookingDate(appointmentDate) : ''
 
 
   if (bookingConfirmed) {
@@ -507,6 +410,7 @@ function PublicBooking() {
               setSelectedBarber('')
               setSelectedService('')
               setSelectedDate('')
+              setAppointmentDate('')
               setSelectedTime('')
               setCustomerName('')
               setWhatsapp('')
@@ -620,6 +524,7 @@ function PublicBooking() {
       setSelectedService('')
       setSelectedPrice(0)
       setSelectedDate('')
+      setAppointmentDate('')
       setCustomDate('')
       setSelectedTime('')
       setStep('barber')
@@ -630,6 +535,7 @@ function PublicBooking() {
       setSelectedService('')
       setSelectedPrice(0)
       setSelectedDate('')
+      setAppointmentDate('')
       setCustomDate('')
       setSelectedTime('')
       setStep('service')
@@ -638,9 +544,11 @@ function PublicBooking() {
 
     if (step === 'time') {
       setSelectedDate('')
+      setAppointmentDate('')
       setCustomDate('')
       setSelectedTime('')
       setDaySchedule(null)
+      setFormError('')
       setStep('date')
       return
     }
@@ -653,8 +561,13 @@ function PublicBooking() {
   }
   async function handleDateSelection(
     dateLabel: string,
-    appointmentDate: string
+    date: string
   ) {
+    if (date < getBookingClock().date) {
+      setFormError('Elige hoy u otra fecha futura.')
+      return
+    }
+
     const selectedBarberData = barbers.find(
       (item) =>
         item.name.trim().toLowerCase() ===
@@ -664,7 +577,7 @@ function PublicBooking() {
     if (!selectedBarberData?.id) return
 
     const schedule = await getScheduleForDate(
-      appointmentDate,
+      date,
       selectedBarberData.id
     )
 
@@ -677,12 +590,29 @@ function PublicBooking() {
 
     setFormError('')
     setSelectedDate(dateLabel)
+    setAppointmentDate(date)
     setSelectedTime('')
     setDaySchedule(schedule)
     setStep('time')
   }
 
 
+
+  const displayedTimeSlots = step === 'time' ? timeSlots.filter((slot) => {
+    if (!daySchedule?.open_time || !daySchedule.close_time) return false
+
+    const slotTime = slot.time.substring(0, 5)
+    const openTime = daySchedule.open_time.substring(0, 5)
+    const lastAppointmentTime = daySchedule.close_time.substring(0, 5)
+    const minutes = Number(slotTime.split(':')[1])
+
+    return (
+      minutes % 20 === 0 &&
+      slotTime >= openTime &&
+      slotTime <= lastAppointmentTime &&
+      isFutureBookingSlot(appointmentDate, slotTime, bookingClock)
+    )
+  }) : []
 
   return (
     <main className="page public-booking-page">
@@ -803,37 +733,22 @@ function PublicBooking() {
               title="Hoy"
               subtitle={
                 todayAvailable
-                  ? getTodayLabel()
+                  ? formatBookingDate(today)
                   : 'No disponible'
               }
               disabled={!todayAvailable}
-              onClick={() => {
-                const today = new Date()
-
-                handleDateSelection(
-                  'Hoy',
-                  getLocalDateString(today)
-                )
-              }}
+              onClick={() => handleDateSelection('Hoy', getBookingClock().date)}
             />
 
             <DateOption
               title="Mañana"
               subtitle={
                 tomorrowAvailable
-                  ? getTomorrowLabel()
+                  ? formatBookingDate(tomorrow)
                   : 'No disponible'
               }
               disabled={!tomorrowAvailable}
-              onClick={() => {
-                const tomorrow = new Date()
-                tomorrow.setDate(tomorrow.getDate() + 1)
-
-                handleDateSelection(
-                  'Mañana',
-                  getLocalDateString(tomorrow)
-                )
-              }}
+              onClick={() => handleDateSelection('Mañana', getNextBookingDate(getBookingClock().date))}
             />
 
             <DateOption
@@ -848,7 +763,7 @@ function PublicBooking() {
                 <input
                   type="date"
                   value={customDate}
-                  min={getLocalDateString(new Date())}
+                  min={today}
                   onChange={(e) => {
                     setCustomDate(e.target.value)
                     setFormError('')
@@ -897,6 +812,7 @@ function PublicBooking() {
                 className="confirm-booking-button"
                 onClick={() => {
                   setSelectedDate('')
+                  setAppointmentDate('')
                   setSelectedTime('')
                   setDaySchedule(null)
                   setStep('date')
@@ -909,40 +825,21 @@ function PublicBooking() {
             <>
               <h2>¿Qué horario prefieres?</h2>
 
+              {formError && <p className="booking-form-error">{formError}</p>}
+              {displayedTimeSlots.length === 0 && (
+                <p>Ya no hay horarios para esta fecha. Elige otra fecha para tu cita.</p>
+              )}
+
               <div className="time-grid">
-                {timeSlots
-                  .filter((slot) => {
-                    if (
-                      !daySchedule.open_time ||
-                      !daySchedule.close_time
-                    ) {
-                      return false
-                    }
-
-                    const slotTime = slot.time.substring(0, 5)
-                    const openTime = daySchedule.open_time.substring(0, 5)
-                    const lastAppointmentTime = daySchedule.close_time.substring(0, 5)
-
-                    const minutes = Number(slotTime.split(':')[1])
-
-                    const isTwentyMinuteSlot =
-                      minutes === 0 ||
-                      minutes === 20 ||
-                      minutes === 40
-
-                    return (
-                      isTwentyMinuteSlot &&
-                      slotTime >= openTime &&
-                      slotTime <= lastAppointmentTime
-                    )
-                  })
-                  .map((slot) => (
+                {displayedTimeSlots.map((slot) => (
                     <TimeSlot
                       key={slot.id}
                       time={formatTimeLabel(slot.time)}
                       available={!hasPublicTimeConflict(slot.time)}
                       selected={selectedTime === slot.time}
                       onClick={() => {
+                        if (!isFutureBookingSlot(appointmentDate, slot.time)) return
+                        setFormError('')
                         setSelectedTime(slot.time)
                         setStep('customer')
                       }}

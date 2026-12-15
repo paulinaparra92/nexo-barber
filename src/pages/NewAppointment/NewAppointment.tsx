@@ -19,6 +19,11 @@ import {
     getBarberServiceConfigs,
 } from '../../services/barberServiceConfig'
 import { getScheduleForDate } from '../../services/scheduleService'
+import {
+    getBookingClock,
+    isFutureBookingSlot,
+    useBookingClock,
+} from '../../utils/bookingTime'
 
 
 type NewAppointmentProps = {
@@ -41,6 +46,7 @@ function NewAppointment({
     initialDate,
 }: NewAppointmentProps) {
 
+    const bookingClock = useBookingClock()
     const [barbers, setBarbers] = useState<any[]>([])
     const [services, setServices] = useState<any[]>([])
 
@@ -49,18 +55,27 @@ function NewAppointment({
     )
     const [clientName, setClientName] = useState('')
     const [service, setService] = useState('')
-    const [appointmentDate, setAppointmentDate] = useState(() => {
-        if (initialDate) return initialDate
-
-        const today = new Date()
-
-        const year = today.getFullYear()
-        const month = String(today.getMonth() + 1).padStart(2, '0')
-        const day = String(today.getDate()).padStart(2, '0')
-
-        return `${year}-${month}-${day}`
-    })
+    const [appointmentDate, setAppointmentDate] = useState(() => initialDate || getBookingClock().date)
     const [appointmentTime, setAppointmentTime] = useState('')
+    const [originalSlot, setOriginalSlot] = useState<{
+        id: string
+        date: string
+        time: string
+        barber: string
+    } | null>(null)
+
+    const slotToKeep = originalSlot?.id === editingAppointmentId &&
+        originalSlot?.date === appointmentDate && originalSlot.barber === selectedBarber
+        ? originalSlot.time
+        : ''
+    const pastOriginalTime = slotToKeep && !isFutureBookingSlot(appointmentDate, slotToKeep, bookingClock)
+        ? slotToKeep
+        : ''
+    const displayedAppointmentTime =
+        appointmentTime === pastOriginalTime || isFutureBookingSlot(appointmentDate, appointmentTime, bookingClock)
+            ? appointmentTime
+            : ''
+
     const selectedService = services.find(
         (item) =>
             item.name.trim().toLowerCase() ===
@@ -264,6 +279,11 @@ function NewAppointment({
             alert('Completa todos los datos de la cita')
             return
         }
+        if (appointmentTime !== slotToKeep && !isFutureBookingSlot(appointmentDate, appointmentTime)) {
+            alert('Ese horario ya pasó. Selecciona otro horario.')
+            setAppointmentTime('')
+            return
+        }
         if (hasTimeConflict(appointmentTime)) {
             alert(
                 'Ese horario ya no está disponible. Selecciona otro horario.'
@@ -353,6 +373,12 @@ function NewAppointment({
 
             if (!appointment) return
 
+            setOriginalSlot({
+                id: editingAppointmentId,
+                date: appointment.appointment_date,
+                time: appointment.appointment_time.substring(0, 5),
+                barber: appointment.barber,
+            })
             setSelectedBarber(appointment.barber)
             setClientName(appointment.client_name)
             setWhatsapp(appointment.whatsapp ?? '')
@@ -505,7 +531,7 @@ function NewAppointment({
                             <input
                                 type="date"
                                 value={appointmentDate}
-                                min={new Date().toLocaleDateString('en-CA')}
+                                min={bookingClock.date}
                                 onChange={(e) => setAppointmentDate(e.target.value)}
                             />
                         </div>
@@ -521,10 +547,15 @@ function NewAppointment({
                             <label>Hora</label>
 
                             <select
-                                value={appointmentTime}
+                                value={displayedAppointmentTime}
                                 onChange={(e) => setAppointmentTime(e.target.value)}
                             >
                                 <option value="">Selecciona una hora</option>
+                                {pastOriginalTime && (
+                                    <option value={pastOriginalTime}>
+                                        {formatTime(pastOriginalTime)} — Horario de esta cita
+                                    </option>
+                                )}
 
                                 {timeSlots
                                     .filter((slot) => {
@@ -556,7 +587,8 @@ function NewAppointment({
                                         return (
                                             isTwentyMinuteSlot &&
                                             time >= openTime &&
-                                            time <= lastAppointmentTime
+                                            time <= lastAppointmentTime &&
+                                            isFutureBookingSlot(appointmentDate, time, bookingClock)
                                         )
                                     })
                                     .map((slot) => {
