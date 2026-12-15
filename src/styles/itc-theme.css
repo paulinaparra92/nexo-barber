@@ -73,9 +73,12 @@
   height: 70px;
   padding: 6px 10px;
   box-sizing: border-box;
-  background: var(--itc-black);
   object-fit: contain;
   object-position: center;
+}
+
+.itc-page .itc-page-logo.barbershop-logo-name {
+  background: var(--itc-black);
 }
 
 .itc-page :is(a, button, input, textarea, [tabindex]):focus-visible {

@@ -350,7 +350,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   height: 30px;
   padding: 3px;
   border-radius: 5px;
-  background: #1b1917;
   object-fit: contain;
 }
 
