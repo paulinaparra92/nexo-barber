@@ -1,6 +1,8 @@
 import './Works.css'
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import BarbershopLogo from '../../components/ui/BarbershopLogo'
+import { IN_THE_CUT_BARBERSHOP_ID, IN_THE_CUT_NAME, useBarbershopDetails } from '../../hooks/useBarbershopDetails'
 
 type GalleryItem = {
     id: string
@@ -11,6 +13,7 @@ type GalleryItem = {
 
 function Works() {
 
+    const shop = useBarbershopDetails(IN_THE_CUT_BARBERSHOP_ID)
     const [selectedWork, setSelectedWork] = useState<{
         src: string
         type: 'image' | 'video'
@@ -26,7 +29,7 @@ function Works() {
                 .select('id, media_url, media_type, sort_order')
                 .eq(
                     'barbershop_id',
-                    '1ffea225-f2f8-4db7-9124-2859c7f8b97f'
+                    IN_THE_CUT_BARBERSHOP_ID
                 )
                 .eq('active', true)
                 .order('sort_order', { ascending: true })
@@ -46,11 +49,11 @@ function Works() {
 
 
     return (
-        <main className="works-page">
+        <main className="works-page itc-page">
             <header className="works-header">
                 <button
                     type="button"
-                    className="works-back"
+                    className="works-back itc-back-link"
                     onClick={() => {
                         window.location.href = '/landing'
                     }}
@@ -58,9 +61,12 @@ function Works() {
                     <span aria-hidden="true">←</span>
                     Volver
                 </button>
-                <span className="works-eyebrow">
-                    IN THE CUT
-                </span>
+                <BarbershopLogo
+                    logoUrl={shop?.logo_url}
+                    showNameWhenMissing
+                    name={shop?.name || IN_THE_CUT_NAME}
+                    className="works-shop-logo itc-page-logo"
+                />
 
 
 

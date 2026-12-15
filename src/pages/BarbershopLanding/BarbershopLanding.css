@@ -1,41 +1,68 @@
+body:has(.barbershop-landing) {
+  background: #0b0c0c;
+}
+
 .barbershop-landing {
-  --itc-black: #0b0c0c;
-  --itc-cream: #eee7dc;
-  --itc-muted: #8c8984;
-  --itc-border: #dedbd6;
 
   width: 100%;
-  max-width: 520px;
+  max-width: 1240px;
   min-height: 100vh;
   margin: 0 auto;
   background: var(--itc-black);
-color: var(--itc-cream);
+  color: var(--itc-cream);
 }
 
 .barbershop-hero {
-  min-height: 100vh;
-  padding: 28px 18px 36px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  align-items: center;
+  gap: clamp(28px, 6vw, 74px);
+  min-height: min(740px, 92svh);
+  padding: clamp(46px, 9vw, 100px) var(--itc-gutter);
   box-sizing: border-box;
+  border-bottom: 1px solid rgba(215, 183, 132, 0.22);
+  background: linear-gradient(155deg, #1a1815 0%, #0b0c0c 60%);
+}
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
+.barbershop-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: -30% -20%;
+  background: radial-gradient(ellipse at 30% 45%, rgba(179, 123, 62, 0.21), transparent 55%);
+  animation: barbershop-ambient 14s ease-in-out infinite alternate;
+  content: "";
+}
+
+.barbershop-hero-brand {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  width: min(100%, 480px);
+  padding: clamp(14px, 4vw, 36px) 0;
+  border-block: 1px solid rgba(215, 183, 132, 0.22);
+  animation: barbershop-enter 0.8s ease-out both;
+}
+
+.barbershop-hero-copy {
+  min-width: 0;
+  animation: barbershop-enter 0.8s 0.12s ease-out both;
 }
 
 .barbershop-hero-logo {
-  width: 100%;
-  max-width: 340px;
+  display: block;
+  width: min(100%, 440px);
   height: auto;
-  margin-bottom: 28px;
+  max-height: 300px;
+  object-fit: contain;
 }
 
 .barbershop-hero-location {
   margin: 0 0 14px;
-
-  color: var(--itc-muted);
-
-  font-size: 9px;
+  color: var(--itc-gold);
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -43,56 +70,42 @@ color: var(--itc-cream);
 
 .barbershop-hero-title {
   margin: 0;
-
-  max-width: 330px;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(36px, 10vw, 48px);
+  max-width: 520px;
+  font-family: var(--itc-heading);
+  font-size: clamp(46px, 7vw, 84px);
   font-weight: 500;
   line-height: 1.02;
-
   color: var(--itc-cream);
 }
 
 .barbershop-hero-text {
   margin: 16px 0 0;
-
-  max-width: 320px;
-
-  color: var(--itc-muted);
-
-  font-size: 13px;
-  line-height: 1.55;
+  max-width: 380px;
+  color: var(--itc-muted-dark);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .barbershop-hero-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
   width: 100%;
+  max-width: 340px;
   min-height: 58px;
-
+  box-sizing: border-box;
   margin-top: 32px;
-  padding: 15px 18px;
-
-  border: 1px solid var(--itc-cream);
-  border-radius: 0;
-
-  background: var(--itc-cream);
-  color: var(--itc-black);
-
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-
-  cursor: pointer;
-
-  transition:
-    background 0.18s ease,
-    color 0.18s ease,
-    transform 0.18s ease;
 }
 
-.barbershop-hero-button:hover {
-  background: #ffffff;
+.barbershop-hero-button span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.barbershop-hero-button:hover,
+.barbershop-hero-button:focus-visible {
+  box-shadow: 0 10px 26px rgba(213, 170, 108, 0.22);
 }
 
 .barbershop-hero-button:active {
@@ -100,9 +113,9 @@ color: var(--itc-cream);
 }
 
 .barbershop-work {
-  padding: 52px 18px 56px;
+  padding: clamp(46px, 7vw, 84px) var(--itc-gutter);
 
-  background: #f8f6f1;
+  background: var(--itc-paper);
   color: var(--itc-black);
 }
 
@@ -121,10 +134,10 @@ color: var(--itc-cream);
 .barbershop-section-title {
   margin: 0;
 
-  max-width: 330px;
+  max-width: 650px;
 
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 8vw, 40px);
+  font-family: var(--itc-heading);
+  font-size: clamp(32px, 5vw, 54px);
   font-weight: 500;
   line-height: 1.05;
 
@@ -134,7 +147,7 @@ color: var(--itc-cream);
 .barbershop-section-text {
   margin: 16px 0 0;
 
-  max-width: 320px;
+  max-width: 500px;
 
   color: var(--itc-muted);
 
@@ -161,7 +174,7 @@ color: var(--itc-cream);
   padding: 14px;
   box-sizing: border-box;
 
-  background: #dedbd6;
+  background: var(--itc-border);
   overflow: hidden;
 }
 
@@ -225,7 +238,7 @@ color: var(--itc-cream);
 }
 
 .barbershop-work-more span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 18px;
   font-weight: 400;
   line-height: 1;
@@ -236,14 +249,14 @@ color: var(--itc-cream);
 }
 
 .barbershop-reviews {
-  padding: 54px 18px 60px;
+  padding: clamp(46px, 7vw, 84px) var(--itc-gutter);
 
-  background: var(--itc-black);
+  background: linear-gradient(135deg, #1a1713, var(--itc-black) 74%);
   color: var(--itc-cream);
 }
 
 .barbershop-reviews .barbershop-section-eyebrow {
-  color: rgba(238, 231, 220, 0.55);
+  color: var(--itc-muted-dark);
 }
 
 .barbershop-reviews .barbershop-section-title {
@@ -251,144 +264,101 @@ color: var(--itc-cream);
 }
 
 .barbershop-reviews .barbershop-section-text {
-  color: rgba(238, 231, 220, 0.62);
+  color: var(--itc-muted-dark);
+}
+
+.barbershop-review-viewport {
+  container-type: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #75624a #25201b;
+  margin-top: 32px;
+  padding: 3px 0 14px;
+}
+
+.barbershop-review-viewport[tabindex] {
+  cursor: grab;
+}
+
+.barbershop-review-viewport[tabindex]:active {
+  cursor: grabbing;
+}
+
+.barbershop-review-track,
+.barbershop-review-list {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+}
+
+.barbershop-review-track {
+  position: relative;
+}
+
+.barbershop-review-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .barbershop-review-card {
-  margin-top: 32px;
-  padding: 26px 0;
-
-  border-top: 1px solid rgba(238, 231, 220, 0.18);
-  border-bottom: 1px solid rgba(238, 231, 220, 0.18);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(81cqw, 380px);
+  min-height: 205px;
+  box-sizing: border-box;
+  padding: clamp(20px, 3vw, 28px);
+  background: linear-gradient(160deg, var(--itc-dark-panel), #151414);
+  border: 1px solid rgba(215, 183, 132, 0.23);
+  border-top-color: rgba(215, 183, 132, 0.58);
 }
 
 .barbershop-review-stars {
   margin-bottom: 20px;
-
-  color: var(--itc-cream);
-
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  color: var(--itc-gold);
+  font-size: 14px;
+  letter-spacing: 0.15em;
 }
 
 .barbershop-review-quote {
   margin: 0;
-
   color: var(--itc-cream);
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
-  font-weight: 400;
+  font-family: var(--itc-heading);
+  font-size: clamp(19px, 2.2vw, 23px);
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .barbershop-review-author {
-  margin-top: 24px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.barbershop-review-author strong {
+  margin: auto 0 0;
+  padding-top: 24px;
   color: var(--itc-cream);
-
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
 }
 
-.barbershop-review-author span {
-  color: rgba(238, 231, 220, 0.5);
-
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.barbershop-review-navigation {
-  margin-top: 22px;
-
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.barbershop-review-navigation > span {
-  width: 6px;
-  height: 6px;
-
-  display: block;
-
-  border: 1px solid rgba(238, 231, 220, 0.45);
-  border-radius: 50%;
-}
-
-.barbershop-review-navigation > span.active {
-  background: var(--itc-cream);
-  border-color: var(--itc-cream);
-}
-
-.barbershop-review-navigation button {
-  margin-left: auto;
-  padding: 0;
-
+.barbershop-review-motion {
+  min-height: 44px;
+  padding: 0 8px;
+  margin: 2px 0 0 -8px;
   background: transparent;
   border: 0;
-
-  color: var(--itc-cream);
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
-  line-height: 1;
-
+  color: var(--itc-gold);
+  font-size: 12px;
   cursor: pointer;
 }
 
-.barbershop-review-navigation button:hover {
-  opacity: 0.7;
-}
-
-.barbershop-review-action {
-  width: 100%;
-
-  margin-top: 28px;
-  padding: 16px 0 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  background: transparent;
-  border: 0;
-  border-top: 1px solid rgba(238, 231, 220, 0.18);
-
-  color: var(--itc-cream);
-
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  cursor: pointer;
-}
-
-.barbershop-review-action span {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1;
-}
-
-.barbershop-review-action:hover {
-  opacity: 0.75;
+.barbershop-review-motion:hover {
+  text-decoration: underline;
 }
 
 .barbershop-team {
-  padding: 54px 18px 60px;
+  padding: clamp(46px, 7vw, 84px) var(--itc-gutter);
 
-  background: #f8f6f1;
+  background: var(--itc-paper);
   color: var(--itc-black);
 }
 
@@ -405,6 +375,9 @@ color: var(--itc-cream);
 }
 
 .barbershop-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: clamp(20px, 4vw, 30px);
   margin-top: 30px;
 }
 
@@ -413,13 +386,14 @@ color: var(--itc-cream);
 }
 
 .barbershop-barber-photo {
-  height: 420px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background: #dedbd6;
+  background: var(--itc-border);
 
   color: var(--itc-muted);
 
@@ -453,7 +427,7 @@ color: var(--itc-cream);
 
   color: var(--itc-black);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 22px;
   font-weight: 500;
 }
@@ -461,18 +435,24 @@ color: var(--itc-cream);
 .barbershop-barber-arrow {
   color: var(--itc-black);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 22px;
   line-height: 1;
 }
 .barbershop-barber-photo img {
   width: 100%;
-  height: 420px;
+  height: 100%;
 
   display: block;
 
   object-fit: cover;
   object-position: center 35%;
+  transition: transform 0.45s ease;
+}
+
+.barbershop-barber-card:hover .barbershop-barber-photo img,
+.barbershop-barber-card:focus-within .barbershop-barber-photo img {
+  transform: scale(1.04);
 }
 .barbershop-barber-book {
   margin-left: auto;
@@ -496,7 +476,7 @@ color: var(--itc-cream);
 }
 
 .barbershop-barber-book span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 19px;
   font-weight: 400;
   line-height: 1;
@@ -507,14 +487,14 @@ color: var(--itc-cream);
 }
 
 .barbershop-contact {
-  padding: 54px 18px 58px;
+  padding: clamp(46px, 7vw, 84px) var(--itc-gutter);
 
   background: var(--itc-black);
   color: var(--itc-cream);
 }
 
 .barbershop-contact .barbershop-section-eyebrow {
-  color: rgba(238, 231, 220, 0.55);
+  color: var(--itc-muted-dark);
 }
 
 .barbershop-contact .barbershop-section-title {
@@ -522,7 +502,7 @@ color: var(--itc-cream);
 }
 
 .barbershop-contact .barbershop-section-text {
-  color: rgba(238, 231, 220, 0.62);
+  color: var(--itc-muted-dark);
 }
 
 .barbershop-contact-links {
@@ -553,7 +533,7 @@ color: var(--itc-cream);
 }
 
 .barbershop-contact-links button span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 17px;
   font-weight: 400;
   line-height: 1;
@@ -564,7 +544,7 @@ color: var(--itc-cream);
 }
 
 .barbershop-footer {
-  padding: 26px 18px 30px;
+  padding: 26px var(--itc-gutter) 30px;
 
   display: grid;
   grid-template-columns: 1fr auto;
@@ -617,7 +597,7 @@ color: var(--itc-cream);
   background: transparent;
   border: 0;
 
-  color: rgba(238, 231, 220, 0.55);
+  color: var(--itc-muted-dark);
 
   font-size: 8px;
   font-weight: 600;
@@ -628,7 +608,7 @@ color: var(--itc-cream);
 }
 
 .barbershop-footer-bottom button span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 13px;
   line-height: 1;
 }
@@ -640,7 +620,6 @@ color: var(--itc-cream);
 .barbershop-barber-placeholder {
   width: 100%;
   height: 100%;
-  min-height: 420px;
 
   display: flex;
   align-items: center;
@@ -652,8 +631,68 @@ color: var(--itc-cream);
 .barbershop-barber-placeholder span {
   color: var(--itc-cream);
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 64px;
   font-weight: 500;
   letter-spacing: 0.04em;
+}
+
+.barbershop-hero,
+.barbershop-reviews,
+.barbershop-contact,
+.barbershop-footer {
+  --itc-focus: var(--itc-gold);
+}
+
+.barbershop-landing [data-landing-reveal][data-visible] > :is(.barbershop-section-title, .barbershop-work-grid, .barbershop-team-grid) {
+  animation: barbershop-enter 0.72s ease-out both;
+}
+
+@keyframes barbershop-enter {
+  from { opacity: 0.45; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes barbershop-ambient {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to { transform: translate3d(8%, 5%, 0) scale(1.13); }
+}
+
+@media (min-width: 760px) {
+  .barbershop-hero {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .barbershop-work-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .barbershop-work-item,
+  .barbershop-work-featured {
+    min-height: clamp(250px, 34vw, 420px);
+  }
+
+  .barbershop-work-featured {
+    grid-column: span 2;
+  }
+
+  .barbershop-review-card {
+    width: calc((100cqw - 28px) / 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barbershop-hero::before,
+  .barbershop-hero-brand,
+  .barbershop-hero-copy,
+  .barbershop-landing [data-landing-reveal][data-visible] > :is(.barbershop-section-title, .barbershop-work-grid, .barbershop-team-grid) {
+    animation: none;
+  }
+
+  .barbershop-hero-button,
+  .barbershop-work-media,
+  .barbershop-barber-photo img {
+    transition: none;
+  }
 }

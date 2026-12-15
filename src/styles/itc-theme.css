@@ -1,0 +1,94 @@
+.itc-page {
+  --itc-black: #0b0c0c;
+  --itc-cream: #eee7dc;
+  --itc-paper: #f8f6f1;
+  --itc-panel: #fffdfa;
+  --itc-paper-hover: #f0eae0;
+  --itc-border: #dedbd6;
+  --itc-muted: #69635d;
+  --itc-muted-dark: #c9bdaf;
+  --itc-dark-panel: #211c17;
+  --itc-dark-border: #564a3c;
+  --itc-gold: #d7b784;
+  --itc-gold-hover: #edcd9b;
+  --itc-gold-ink: #73552f;
+  --itc-focus: var(--itc-gold-ink);
+  --itc-heading: Georgia, "Times New Roman", serif;
+  --itc-heading-weight: 500;
+  --itc-page-title: clamp(30px, 6.5vw, 46px);
+  --itc-body: var(--font-family);
+  --itc-gutter: clamp(20px, 6vw, 72px);
+  font-family: var(--itc-body);
+}
+
+.itc-page .itc-primary-action {
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 1px solid var(--itc-gold);
+  border-radius: 0;
+  background: var(--itc-gold);
+  color: var(--itc-black);
+  font: 700 11px/1.25 var(--itc-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.itc-page .itc-primary-action:hover:not(:disabled) {
+  border-color: var(--itc-gold-hover);
+  background: var(--itc-gold-hover);
+  color: var(--itc-black);
+  transform: translateY(-1px);
+}
+
+.itc-page .itc-primary-action:disabled {
+  border-color: var(--itc-dark-border);
+  background: var(--itc-dark-panel);
+  color: var(--itc-muted-dark);
+  cursor: not-allowed;
+}
+
+.itc-page .itc-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--itc-muted);
+  font: 600 12px/1.3 var(--itc-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.itc-page .itc-back-link:hover {
+  color: var(--itc-gold-ink);
+}
+
+.itc-page .itc-page-logo {
+  display: block;
+  width: min(100%, 188px);
+  height: 70px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  background: var(--itc-black);
+  object-fit: contain;
+  object-position: center;
+}
+
+.itc-page :is(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--itc-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .itc-page .itc-primary-action {
+    transition: none;
+  }
+
+  .itc-page .itc-primary-action:hover:not(:disabled) {
+    transform: none;
+  }
+}

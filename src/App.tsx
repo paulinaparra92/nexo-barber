@@ -20,18 +20,20 @@ import BarbershopLanding from './pages/BarbershopLanding/BarbershopLanding'
 import Works from './pages/Works/Works'
 import PageSettings from './pages/PageSettings/PageSettings'
 import ReviewManagement from './pages/ReviewManagement/ReviewManagement'
+import BarbershopLogo from './components/ui/BarbershopLogo'
+import { useBarbershopDetails } from './hooks/useBarbershopDetails'
+
+type ProfileBarber = {
+  name: string
+  barbershop_id: string | null
+}
 
 type Profile = {
   role: 'partner' | 'barber'
   active: boolean
   barber_id: string
-  barbers:
-  | {
-    name: string
-  }
-  | {
-    name: string
-  }[]
+  barbershop_id: string | null
+  barbers: ProfileBarber | ProfileBarber[] | null
 }
 
 function App() {
@@ -50,6 +52,12 @@ function App() {
     useState<string | null>(null)
   const [accountMenuOpen, setAccountMenuOpen] = useState(false)
   const [barberAvatarUrl, setBarberAvatarUrl] = useState('')
+  const [logoRevision, setLogoRevision] = useState(0)
+  const profileBarber = Array.isArray(profile?.barbers) ? profile.barbers[0] : profile?.barbers
+  const shop = useBarbershopDetails(
+    profile?.barbershop_id ?? profileBarber?.barbershop_id,
+    { revision: logoRevision, staff: true }
+  )
 
   useEffect(() => {
     async function loadSession() {
@@ -119,7 +127,7 @@ function App() {
     hostname === 'inthecut.nexobarber.app'
 
   if (window.location.pathname === '/redes') {
-    return <SocialLinks />
+    return <SocialLinks includeStaffSocialLinks={Boolean(profile)} />
   }
   if (window.location.pathname === '/privacy') {
     return <Privacy />
@@ -138,7 +146,7 @@ function App() {
     return <Works />
   }
   if (window.location.pathname === '/opinion') {
-    return <PublicReview />
+    return <PublicReview branded={isInTheCutSubdomain || import.meta.env.DEV} />
   }
   if (window.location.pathname === '/reservar') {
     return <PublicBooking />
@@ -156,9 +164,7 @@ function App() {
     return <Login onLoginSuccess={handleLoginSuccess} />
   }
 
-  const barberName = Array.isArray(profile.barbers)
-    ? profile.barbers[0]?.name
-    : profile.barbers?.name
+  const barberName = profileBarber?.name
 
 
 
@@ -175,6 +181,13 @@ function App() {
             setAccountMenuOpen((open) => !open)
           }
         >
+          {shop && (
+            <BarbershopLogo
+              logoUrl={shop.logo_url}
+              name={shop.name}
+              className="user-menu-shop-logo"
+            />
+          )}
           <span className="user-menu-avatar">
             {barberAvatarUrl ? (
               <img
@@ -302,7 +315,7 @@ function App() {
         />
       )}
       {view === 'pageSettings' && (
-        <PageSettings />
+        <PageSettings onLogoUpdated={() => setLogoRevision((revision) => revision + 1)} />
       )}
       {view === 'reviewManagement' && profile.role === 'partner' && (
         <ReviewManagement

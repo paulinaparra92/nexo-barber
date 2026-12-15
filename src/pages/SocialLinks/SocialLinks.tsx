@@ -1,70 +1,40 @@
 import './SocialLinks.css'
-import itcMonogram from '../../assets/itc-monogram.png'
-import itcLogo from '../../assets/itc-logo.png'
-import { useEffect, useState } from 'react'
-import { supabase } from '../../lib/supabase'
+import BarbershopLogo from '../../components/ui/BarbershopLogo'
+import { IN_THE_CUT_BARBERSHOP_ID, IN_THE_CUT_NAME, useBarbershopDetails } from '../../hooks/useBarbershopDetails'
 
 
 
-function SocialLinks() {
+function SocialLinks({ includeStaffSocialLinks = false }: { includeStaffSocialLinks?: boolean }) {
 
-    const [instagramUrl, setInstagramUrl] = useState('')
-    const [facebookUrl, setFacebookUrl] = useState('')
-    const [tiktokUrl, setTiktokUrl] = useState('')
-
-    useEffect(() => {
-        const loadSocialLinks = async () => {
-            const { data, error } = await supabase
-                .from('barbershops')
-                .select('instagram_url, facebook_url, tiktok_url')
-                .eq(
-                    'id',
-                    '1ffea225-f2f8-4db7-9124-2859c7f8b97f'
-                )
-                .single()
-
-            if (error) {
-                console.error('Error loading social links:', error)
-                return
-            }
-
-            setInstagramUrl(data?.instagram_url ?? '')
-            setFacebookUrl(data?.facebook_url ?? '')
-            setTiktokUrl(data?.tiktok_url ?? '')
-        }
-
-        loadSocialLinks()
-    }, [])
+    const shop = useBarbershopDetails(IN_THE_CUT_BARBERSHOP_ID, { includeStaffSocialLinks })
+    const instagramUrl = shop?.instagram_url
+    const facebookUrl = shop?.facebook_url
+    const tiktokUrl = shop?.tiktok_url
 
 
     return (
-        <main className="social-links-page">
+        <main className="social-links-page itc-page">
             <section className="social-links-container">
 
                 <a
                     href="/landing"
-                    className="social-back-link"
+                    className="social-back-link itc-back-link"
                 >
                     ← Volver
                 </a>
 
                 <header className="social-brand">
-                    <img
-                        src={itcMonogram}
-                        alt=""
-                        className="social-monogram"
-                    />
-
-                    <img
-                        src={itcLogo}
-                        alt="In The Cut Barber Studio"
-                        className="social-wordmark"
+                    <BarbershopLogo
+                        logoUrl={shop?.logo_url}
+                        showNameWhenMissing
+                        name={shop?.name || IN_THE_CUT_NAME}
+                        className="itc-page-logo"
                     />
                 </header>
 
                 <section className="social-intro">
                     <span className="social-eyebrow">MANTENTE CONECTADO</span>
-                    <h2>Síguenos en redes</h2>
+                    <h1>Síguenos en redes</h1>
                     <p>
                         Conoce nuestro trabajo, novedades y contenido.
                     </p>
@@ -97,7 +67,7 @@ function SocialLinks() {
                     >
                         <div>
                             <strong>Facebook</strong>
-                            <span>In The Cut Barber Studio</span>
+                            <span>{shop?.name || IN_THE_CUT_NAME}</span>
                         </div>
                         <span className="social-arrow">↗</span>
                     </a>
@@ -127,7 +97,7 @@ function SocialLinks() {
 
                 <a
                     href="/reservar"
-                    className="social-booking-button"
+                    className="social-booking-button itc-primary-action"
                 >
                     Reservar una cita
                 </a>

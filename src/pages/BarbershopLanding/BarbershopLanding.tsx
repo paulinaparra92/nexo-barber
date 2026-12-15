@@ -1,9 +1,11 @@
 import './BarbershopLanding.css'
-import itcLogo from '../../assets/itc-logo-2.png'
+import LandingReviewCarousel, { type LandingReview } from './LandingReviewCarousel'
+import BarbershopLogo from '../../components/ui/BarbershopLogo'
 
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { IN_THE_CUT_BARBERSHOP_ID, IN_THE_CUT_NAME, useBarbershopDetails } from '../../hooks/useBarbershopDetails'
 
 
 type LandingBarber = {
@@ -17,59 +19,32 @@ type LandingWork = {
     media_type: 'image' | 'video'
     sort_order: number
 }
-type LandingReview = {
-    id: string
-    client_name: string
-    rating: number
-    comment: string
-    created_at: string
-}
-
 export default function BarbershopLanding() {
 
+    const landingRef = useRef<HTMLElement>(null)
     const [barbers, setBarbers] = useState<LandingBarber[]>([])
     const [landingWorks, setLandingWorks] = useState<LandingWork[]>([])
     const [landingReviews, setLandingReviews] = useState<LandingReview[]>([])
-    const [activeReviewIndex, setActiveReviewIndex] = useState(0)
-    const [shopLogoUrl, setShopLogoUrl] = useState<string | null>(null)
-    const [shopName, setShopName] = useState('In The Cut Barber Studio')
-    const [shopDescription, setShopDescription] = useState(
-        'Barbería, estilo y atención personalizada en un solo lugar.'
-    )
-    const [shopAddress, setShopAddress] = useState(
-        'Cd. Cuauhtémoc, Chihuahua'
-    )
-    const [shopWhatsapp, setShopWhatsapp] = useState('')
+    const shop = useBarbershopDetails(IN_THE_CUT_BARBERSHOP_ID)
+    const shopName = shop?.name || IN_THE_CUT_NAME
+    const shopDescription = shop?.description || 'Barbería, estilo y atención personalizada en un solo lugar.'
+    const shopAddress = shop?.address || 'Cd. Cuauhtémoc, Chihuahua'
 
     useEffect(() => {
-        const loadShopLogo = async () => {
-            const { data, error } = await supabase
-                .from('barbershops')
-                .select('logo_url, name, description, address, whatsapp, instagram_url')
-                .eq(
-                    'id',
-                    '1ffea225-f2f8-4db7-9124-2859c7f8b97f'
-                )
-                .single()
+        const sections = landingRef.current?.querySelectorAll('[data-landing-reveal]')
+        if (!sections || typeof IntersectionObserver === 'undefined') return
 
-            if (error) {
-                console.error('Error loading shop logo:', error)
-                return
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.setAttribute('data-visible', '')
+                    observer.unobserve(entry.target)
+                }
             }
+        }, { threshold: 0.08 })
 
-            setShopLogoUrl(data?.logo_url ?? null)
-            setShopName(data?.name ?? 'In The Cut Barber Studio')
-            setShopDescription(
-                data?.description ||
-                'Barbería, estilo y atención personalizada en un solo lugar.'
-            )
-            setShopAddress(
-                data?.address || 'Cd. Cuauhtémoc, Chihuahua'
-            )
-            setShopWhatsapp(data?.whatsapp ?? '')
-        }
-
-        loadShopLogo()
+        sections.forEach((section) => observer.observe(section))
+        return () => observer.disconnect()
     }, [])
 
     useEffect(() => {
@@ -79,7 +54,7 @@ export default function BarbershopLanding() {
                 .select('id, media_url, media_type, sort_order')
                 .eq(
                     'barbershop_id',
-                    '1ffea225-f2f8-4db7-9124-2859c7f8b97f'
+                    IN_THE_CUT_BARBERSHOP_ID
                 )
                 .eq('active', true)
                 .eq('show_on_landing', true)
@@ -101,18 +76,19 @@ export default function BarbershopLanding() {
         async function loadLandingReviews() {
             const { data, error } = await supabase
                 .from('barbershop_reviews')
-                .select('id, client_name, rating, comment, created_at')
-                .eq('barbershop_id', '1ffea225-f2f8-4db7-9124-2859c7f8b97f')
+                .select('id, client_name, rating, comment')
+                .eq('barbershop_id', IN_THE_CUT_BARBERSHOP_ID)
                 .eq('status', 'approved')
                 .order('created_at', { ascending: false })
-                .limit(5)
+                .order('id', { ascending: false })
+                .limit(10)
 
             if (error) {
                 console.error('Error al cargar opiniones:', error)
                 return
             }
 
-            setLandingReviews((data ?? []) as LandingReview[])
+            setLandingReviews(data ?? [])
         }
 
         loadLandingReviews()
@@ -138,7 +114,7 @@ export default function BarbershopLanding() {
         loadBarbers()
     }, [])
 
-    const whatsappNumber = shopWhatsapp.replace(/\D/g, '')
+    const whatsappNumber = (shop?.whatsapp || '').replace(/\D/g, '')
 
     const whatsappLink = whatsappNumber
         ? `https://wa.me/${whatsappNumber.length === 10
@@ -148,39 +124,40 @@ export default function BarbershopLanding() {
         : null
 
     return (
-        <main className="barbershop-landing">
+        <main className="barbershop-landing itc-page" ref={landingRef}>
             <section className="barbershop-hero">
-                <img
-                    src={shopLogoUrl || itcLogo}
-                    alt="In The Cut Barber Studio"
-                    className="barbershop-hero-logo"
-                />
+                <div className="barbershop-hero-brand">
+                    <BarbershopLogo
+                        logoUrl={shop?.logo_url}
+                        showNameWhenMissing
+                        name={shopName}
+                        className="barbershop-hero-logo"
+                    />
+                </div>
+                <div className="barbershop-hero-copy">
+                    <p className="barbershop-hero-location">
+                        {shopAddress}
+                    </p>
 
-                <p className="barbershop-hero-location">
-                    {shopAddress}
-                </p>
+                    <h1 className="barbershop-hero-title">
+                        Tu estilo.
+                        <br />
+                        Tu espacio.
+                    </h1>
 
-                <h1 className="barbershop-hero-title">
-                    Tu estilo. Tu espacio.
-                </h1>
+                    <p className="barbershop-hero-text">
+                        {shopDescription}
+                    </p>
 
-                <p className="barbershop-hero-text">
-                    {shopDescription}
-                </p>
-
-                <button
-                    type="button"
-                    className="barbershop-hero-button"
-                    onClick={() => {
-                        window.location.href = '/reservar'
-                    }}
-                >
-                    RESERVAR CITA
-                </button>
+                    <a className="barbershop-hero-button itc-primary-action" href="/reservar">
+                        RESERVAR CITA
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </section>
 
 
-            <section className="barbershop-work">
+            <section className="barbershop-work" data-landing-reveal>
                 <span className="barbershop-section-eyebrow">
                     NUESTRO TRABAJO
                 </span>
@@ -216,6 +193,7 @@ export default function BarbershopLanding() {
                                     src={item.media_url}
                                     className="barbershop-work-media"
                                     alt="Trabajo realizado en In The Cut"
+                                    loading="lazy"
                                 />
                             )}
                         </div>
@@ -236,7 +214,7 @@ export default function BarbershopLanding() {
 
             </section>
 
-            <section className="barbershop-reviews">
+            <section className="barbershop-reviews" data-landing-reveal>
                 <span className="barbershop-section-eyebrow">
                     OPINIONES
                 </span>
@@ -255,43 +233,7 @@ export default function BarbershopLanding() {
                     </p>
                 )}
                 {landingReviews.length > 0 && (
-                    <div className="barbershop-review-card">
-                        <div className="barbershop-review-stars">
-                            {'★'.repeat(landingReviews[activeReviewIndex].rating)}
-                        </div>
-
-                        <p className="barbershop-review-quote">
-                            “{landingReviews[activeReviewIndex].comment}”
-                        </p>
-
-                        <div className="barbershop-review-author">
-                            <strong>{landingReviews[activeReviewIndex].client_name}</strong>
-                            <span>Cliente de In The Cut</span>
-                        </div>
-                    </div>
-                )}
-                {landingReviews.length > 1 && (
-                    <div className="barbershop-review-navigation">
-                        {landingReviews.map((review, index) => (
-                            <span
-                                key={review.id}
-                                className={index === activeReviewIndex ? 'active' : ''}
-                            />
-                        ))}
-
-                        <button
-                            type="button"
-                            aria-label="Siguiente opinión"
-                            disabled={landingReviews.length <= 1}
-                            onClick={() => {
-                                setActiveReviewIndex((currentIndex) =>
-                                    (currentIndex + 1) % landingReviews.length
-                                )
-                            }}
-                        >
-                            →
-                        </button>
-                    </div>
+                    <LandingReviewCarousel reviews={landingReviews} />
                 )}
                 <p className="barbershop-section-text">
                     ¿Ya nos visitaste? Después de tu cita podrás recibir
@@ -299,7 +241,7 @@ export default function BarbershopLanding() {
                 </p>
             </section>
 
-            <section className="barbershop-team">
+            <section className="barbershop-team" data-landing-reveal>
                 <span className="barbershop-section-eyebrow">
                     NUESTRO EQUIPO
                 </span>
@@ -323,6 +265,7 @@ export default function BarbershopLanding() {
                                     <img
                                         src={barber.avatar_url}
                                         alt={barber.name}
+                                        loading="lazy"
                                     />
                                 ) : (
                                     <div className="barbershop-barber-placeholder">
@@ -363,7 +306,7 @@ export default function BarbershopLanding() {
                 </div>
             </section>
 
-            <section className="barbershop-contact">
+            <section className="barbershop-contact" data-landing-reveal>
                 <span className="barbershop-section-eyebrow">
                     VISÍTANOS
                 </span>

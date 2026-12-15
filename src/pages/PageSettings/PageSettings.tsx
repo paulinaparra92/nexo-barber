@@ -12,7 +12,7 @@ type GalleryItem = {
     show_on_landing: boolean
 }
 
-function PageSettings() {
+function PageSettings({ onLogoUpdated }: { onLogoUpdated?: () => void }) {
 
     const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([])
     const [loadingGallery, setLoadingGallery] = useState(true)
@@ -389,6 +389,8 @@ function PageSettings() {
                 logo_storage_path: filePath,
             })
             .eq('id', barbershopId)
+            .select('logo_url')
+            .single()
 
         if (updateError) {
             console.error('Error saving logo:', updateError)
@@ -415,6 +417,7 @@ function PageSettings() {
 
         setShopLogoUrl(publicUrl)
         setShopLogoPath(filePath)
+        onLogoUpdated?.()
         setUploadingLogo(false)
         e.target.value = ''
     }

@@ -1,7 +1,10 @@
 import { useState } from "react";
+import BarbershopLogo from "../../components/ui/BarbershopLogo";
+import { IN_THE_CUT_BARBERSHOP_ID, IN_THE_CUT_NAME, useBarbershopDetails } from "../../hooks/useBarbershopDetails";
 import "./PublicReview.css";
 
-export default function PublicReview() {
+export default function PublicReview({ branded = false }: { branded?: boolean }) {
+    const shop = useBarbershopDetails(branded ? IN_THE_CUT_BARBERSHOP_ID : null);
     const [rating, setRating] = useState(0);
     const [comment, setComment] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -12,6 +15,15 @@ export default function PublicReview() {
     ).get("token");
 
     const validToken = /^[0-9a-f]{64}$/.test(token ?? "");
+    const pageClass = branded ? "public-review itc-page" : "public-review";
+    const brandLogo = branded && (
+        <BarbershopLogo
+            logoUrl={shop?.logo_url}
+            showNameWhenMissing
+            name={shop?.name || IN_THE_CUT_NAME}
+            className="public-review-shop-logo itc-page-logo"
+        />
+    );
 
     async function handleSubmit() {
         if (!validToken || submitting || success) return;
@@ -56,8 +68,9 @@ export default function PublicReview() {
     }
     if (!validToken) {
         return (
-            <div className="public-review">
+            <div className={pageClass}>
                 <div className="public-review-card">
+                    {brandLogo}
                     <h1>Invitación no válida</h1>
                     <p>
                         Para compartir tu opinión necesitas
@@ -69,8 +82,9 @@ export default function PublicReview() {
     }
 
     return (
-        <div className="public-review">
+        <div className={pageClass}>
             <div className="public-review-card">
+                {brandLogo}
                 <h1>¿Cómo fue tu experiencia?</h1>
 
                 <p>
@@ -98,7 +112,7 @@ export default function PublicReview() {
                 />
 
                 <button
-                    className="public-review-submit"
+                    className={branded ? "public-review-submit itc-primary-action" : "public-review-submit"}
                     type="button"
                     onClick={handleSubmit}
                     disabled={

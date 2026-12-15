@@ -344,6 +344,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-weight: 700;
 }
 
+.user-menu-shop-logo {
+  display: block;
+  width: clamp(44px, 12vw, 72px);
+  height: 30px;
+  padding: 3px;
+  border-radius: 5px;
+  background: #1b1917;
+  object-fit: contain;
+}
+
 .user-menu-label {
   white-space: nowrap;
 }

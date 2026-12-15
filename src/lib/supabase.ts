@@ -7,3 +7,7 @@ export const supabase = createClient(
   supabaseUrl,
   supabaseAnonKey
 )
+
+export const publicSupabase = createClient(supabaseUrl, supabaseAnonKey, {
+  accessToken: async () => null,
+})

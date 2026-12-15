@@ -21,10 +21,20 @@ import { getScheduleForDate } from '../../services/scheduleService'
 import { getBarberServiceConfigs } from '../../services/barberServiceConfig'
 import { supabase } from '../../lib/supabase'
 import './PublicBooking.css'
-import itcMonogram from '../../assets/itc-monogram.png'
+import BarbershopLogo from '../../components/ui/BarbershopLogo'
+import { IN_THE_CUT_BARBERSHOP_ID, IN_THE_CUT_NAME, useBarbershopDetails } from '../../hooks/useBarbershopDetails'
 
+function BookingBrandHeader({ logoUrl, name }: { logoUrl?: string | null, name: string }) {
+  return (
+    <header className="itc-booking-header">
+      <BarbershopLogo logoUrl={logoUrl} showNameWhenMissing name={name} className="itc-booking-shop-logo itc-page-logo" />
+      <div className="itc-established">EST. 2022</div>
+    </header>
+  )
+}
 
 function PublicBooking() {
+  const shop = useBarbershopDetails(IN_THE_CUT_BARBERSHOP_ID)
   const bookingClock = useBookingClock()
   const today = bookingClock.date
   const tomorrow = getNextBookingDate(today)
@@ -331,26 +341,9 @@ function PublicBooking() {
 
   if (bookingConfirmed) {
     return (
-      <main className="page public-booking-page confirmation-page">
+      <main className="page public-booking-page confirmation-page itc-page">
 
-        <header className="itc-booking-header">
-          <div className="itc-monogram">
-            <img
-              src={itcMonogram}
-              alt="In The Cut"
-              className="itc-monogram-image"
-            />
-          </div>
-
-          <div className="itc-brand">
-            <div className="itc-brand-name">IN THE CUT</div>
-            <div className="itc-brand-subtitle">BARBER STUDIO</div>
-          </div>
-
-          <div className="itc-established">
-            EST. 2022
-          </div>
-        </header>
+        <BookingBrandHeader logoUrl={shop?.logo_url} name={shop?.name || IN_THE_CUT_NAME} />
 
         <section className="confirmation-card">
 
@@ -403,7 +396,7 @@ function PublicBooking() {
 
           <button
             type="button"
-            className="confirmation-new-booking"
+            className="confirmation-new-booking itc-primary-action"
             onClick={() => {
               setBookingConfirmed(false)
               setStep('barber')
@@ -615,11 +608,11 @@ function PublicBooking() {
   }) : []
 
   return (
-    <main className="page public-booking-page">
+    <main className="page public-booking-page itc-page">
       {step === 'barber' && (
         <button
           type="button"
-          className="booking-back-button"
+          className="booking-back-button itc-back-link"
           onClick={() => {
             window.location.href = '/landing'
           }}
@@ -628,22 +621,7 @@ function PublicBooking() {
         </button>
       )}
 
-      <header className="itc-booking-header">
-        <div className="itc-monogram">
-          <img
-            src={itcMonogram}
-            alt="In The Cut"
-            className="itc-monogram-image"
-          />
-        </div>
-
-        <div className="itc-brand">
-          <div className="itc-brand-name">IN THE CUT</div>
-          <div className="itc-brand-subtitle">BARBER STUDIO</div>
-        </div>
-
-        <div className="itc-established">EST. 2022</div>
-      </header>
+      <BookingBrandHeader logoUrl={shop?.logo_url} name={shop?.name || IN_THE_CUT_NAME} />
 
       <section className="booking-intro">
         <span className="booking-eyebrow">RESERVAS</span>
@@ -661,7 +639,7 @@ function PublicBooking() {
       {step !== 'barber' && (
         <button
           type="button"
-          className="booking-back-button"
+          className="booking-back-button itc-back-link"
           onClick={handleBack}
         >
           ← Regresar
@@ -777,7 +755,7 @@ function PublicBooking() {
                 {customDate && (
                   <button
                     type="button"
-                    className="confirm-booking-button"
+                    className="confirm-booking-button itc-primary-action"
                     onClick={() => {
                       handleDateSelection(
                         'Elegir otra fecha',
@@ -809,7 +787,7 @@ function PublicBooking() {
 
               <button
                 type="button"
-                className="confirm-booking-button"
+                className="confirm-booking-button itc-primary-action"
                 onClick={() => {
                   setSelectedDate('')
                   setAppointmentDate('')
@@ -890,7 +868,7 @@ function PublicBooking() {
 
           <button
             type="button"
-            className="confirm-booking-button"
+            className="confirm-booking-button itc-primary-action"
             onClick={handleConfirmBooking}
             disabled={savingBooking}
           >

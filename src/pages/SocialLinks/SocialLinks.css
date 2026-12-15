@@ -1,13 +1,8 @@
 .social-links-page {
-  --itc-black: #0b0c0c;
-  --itc-cream: #eee7dc;
-  --itc-muted: #8c8984;
-  --itc-border: #dedbd6;
-
   min-height: 100vh;
-  padding: 0 18px 40px;
+  padding: 26px 20px 40px;
 
-  background: #ffffff;
+  background: var(--itc-paper);
   color: var(--itc-black);
 }
 
@@ -20,28 +15,9 @@
 .social-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
-
-  background: #050606;
-
-  padding: 20px 18px;
-  margin-bottom: 34px;
-
-  border-bottom: 1px solid #c9bda9;
-}
-
-.social-monogram {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.social-wordmark {
-  width: 180px;
-  max-width: 65%;
-  height: auto;
-  object-fit: contain;
+  padding-bottom: 24px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--itc-border);
 }
 
 .social-intro {
@@ -59,11 +35,11 @@
   letter-spacing: 0.24em;
 }
 
-.social-intro h2 {
+.social-intro h1 {
   margin: 0;
 
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 32px;
+  font-family: var(--itc-heading);
+  font-size: var(--itc-page-title);
   font-weight: 500;
   line-height: 1.1;
 }
@@ -92,9 +68,9 @@
   gap: 16px;
 
   border: 1px solid var(--itc-border);
-  border-radius: 14px;
+  border-radius: 0;
 
-  background: #ffffff;
+  background: var(--itc-panel);
   color: var(--itc-black);
 
   text-decoration: none;
@@ -106,8 +82,8 @@
 }
 
 .social-card:hover {
-  border-color: var(--itc-black);
-  background: #faf9f7;
+  border-color: var(--itc-gold-ink);
+  background: var(--itc-paper-hover);
   transform: translateY(-1px);
 }
 
@@ -118,7 +94,7 @@
 }
 
 .social-card strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--itc-heading);
   font-size: 16px;
   font-weight: 500;
 }
@@ -137,47 +113,18 @@
 }
 
 .social-booking-button {
-  width: 100%;
-  min-height: 54px;
-  margin-top: 22px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  box-sizing: border-box;
-
-  background: #050606;
-  color: #eee7dc;
-
-  border: 1px solid #050606;
-  border-radius: 14px;
-
-  text-decoration: none;
-
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  transition:
-    transform 0.18s ease,
-    background 0.18s ease;
+  width: 100%;
+  margin-top: 22px;
 }
 
-.social-booking-button:hover {
-  background: #1a1a1a;
-  transform: translateY(-1px);
-}
-
-.social-booking-button:hover {
-  background: #1b1c1c;
-}
 
 .social-footer {
   margin-top: 24px;
 
-  color: #aaa59e;
+  color: var(--itc-muted);
 
   text-align: center;
 
@@ -190,21 +137,8 @@
     padding: 24px 16px 36px;
   }
 
-  .social-intro h2 {
-    font-size: 28px;
-  }
 }
 
 .social-back-link {
-    display: inline-block;
-    margin-bottom: 24px;
-    color: #8c8984;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.social-back-link:hover {
-    color: #eee7dc;
+  margin-bottom: 24px;
 }

@@ -30,8 +30,10 @@ export async function getCurrentProfile() {
       role,
       active,
       barber_id,
+      barbershop_id,
       barbers (
-        name
+        name,
+        barbershop_id
       )
     `)
     .eq('id', user.id)

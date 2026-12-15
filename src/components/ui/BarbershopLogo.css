@@ -1,0 +1,11 @@
+.barbershop-logo-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--itc-cream, #eee7dc);
+  font-family: var(--itc-heading, Georgia, 'Times New Roman', serif);
+  font-size: clamp(15px, 4vw, 24px);
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

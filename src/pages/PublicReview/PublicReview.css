@@ -1,10 +1,11 @@
 .public-review {
+    --itc-focus: var(--itc-gold);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: #101010;
+    background: var(--itc-black, #101010);
     box-sizing: border-box;
 }
 
@@ -12,21 +13,31 @@
     width: 100%;
     max-width: 440px;
     padding: 36px 28px;
-    background: #1c1c1c;
-    border: 1px solid #333;
+    background: var(--itc-dark-panel, #1c1c1c);
+    border: 1px solid var(--itc-dark-border, #333);
     border-radius: 18px;
     text-align: center;
     box-sizing: border-box;
 }
 
+.public-review.itc-page :is(.public-review-card, textarea) {
+    border-radius: 0;
+}
+
+.public-review-shop-logo {
+    margin: 0 auto 20px;
+}
+
 .public-review-card h1 {
-    color: #ffffff;
-    font-size: 26px;
+    color: var(--itc-cream, #ffffff);
+    font-family: var(--itc-heading, inherit);
+    font-weight: var(--itc-heading-weight, 700);
+    font-size: var(--itc-page-title, 26px);
     margin-bottom: 12px;
 }
 
 .public-review-card p {
-    color: #bdbdbd;
+    color: var(--itc-muted-dark, #bdbdbd);
     font-size: 15px;
     line-height: 1.5;
     margin-bottom: 26px;
@@ -42,7 +53,7 @@
 .public-review-stars button {
     background: transparent;
     border: none;
-    color: #d4af37;
+    color: var(--itc-gold, #d4af37);
     font-size: 42px;
     cursor: pointer;
     transition: transform 0.2s ease;
@@ -56,9 +67,9 @@
     width: 100%;
     min-height: 130px;
     padding: 14px;
-    background: #282828;
-    color: #ffffff;
-    border: 1px solid #444;
+    background: var(--itc-black, #282828);
+    color: var(--itc-cream, #ffffff);
+    border: 1px solid var(--itc-dark-border, #444);
     border-radius: 10px;
     font-size: 15px;
     resize: vertical;
@@ -68,13 +79,13 @@
 
 .public-review-card textarea:focus {
     outline: none;
-    border-color: #d4af37;
+    border-color: var(--itc-gold, #d4af37);
 }
 
 .public-review-submit {
     width: 100%;
     padding: 15px;
-    background: #d4af37;
+    background: var(--itc-gold, #d4af37);
     color: #111111;
     border: none;
     border-radius: 10px;
@@ -95,7 +106,7 @@
     }
 
     .public-review-card h1 {
-        font-size: 23px;
+        font-size: var(--itc-page-title, 23px);
     }
 
     .public-review-stars button {
@@ -117,4 +128,14 @@
     font-size: 14px;
     text-align: center;
     line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .public-review.itc-page .public-review-stars button {
+        transition: none;
+    }
+
+    .public-review.itc-page .public-review-stars button:hover {
+        transform: none;
+    }
 }
