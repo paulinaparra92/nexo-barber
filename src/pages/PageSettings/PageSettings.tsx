@@ -436,7 +436,7 @@ function PageSettings({ onLogoUpdated }: { onLogoUpdated?: () => void }) {
                     <WhatsAppReminderSettings key={barbershopId} barbershopId={barbershopId} />
                 )}
 
-                <h2>Galería</h2>
+                <h2 className="page-settings-gallery-title">Galería</h2>
 
                 <p>
                     {galleryItems.length} de 10 trabajos
