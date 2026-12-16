@@ -146,6 +146,7 @@
 }
 
 .page-settings-field input,
+.page-settings-field select,
 .page-settings-field textarea {
     width: 100%;
     box-sizing: border-box;
@@ -174,7 +175,12 @@
     cursor: pointer;
 }
 
-.page-settings-save:hover {
+.page-settings-save:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.page-settings-save:hover:not(:disabled) {
     background: #1f2937;
 }
 .page-settings-logo {

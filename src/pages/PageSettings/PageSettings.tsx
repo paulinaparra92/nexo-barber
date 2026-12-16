@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import WhatsAppReminderSettings from './WhatsAppReminderSettings'
 import './PageSettings.css'
 
 type GalleryItem = {
@@ -428,8 +429,12 @@ function PageSettings({ onLogoUpdated }: { onLogoUpdated?: () => void }) {
                 <h1>Configuración de página</h1>
 
                 <p>
-                    Administra el contenido que aparece en la página pública de tu barbería.
+                    Administra tu página pública y los recordatorios de tu barbería.
                 </p>
+
+                {barbershopId && (
+                    <WhatsAppReminderSettings key={barbershopId} barbershopId={barbershopId} />
+                )}
 
                 <h2>Galería</h2>
 
