@@ -334,3 +334,44 @@
   text-align: center;
   letter-spacing: 0.04em;
 }
+.agenda-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.walk-in-button {
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+
+.walk-in-history {
+  margin-top: 24px;
+}
+
+.walk-in-history h2 {
+  font-size: 1.15rem;
+}
+
+.walk-in-history ul {
+  list-style: none;
+  padding: 0;
+}
+
+.walk-in-history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.walk-in-history li span {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}

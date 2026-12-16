@@ -4,7 +4,8 @@ type AgendaSummaryProps = {
   barberName: string
   appointments: number
   estimatedIncome: number
-  completedIncome: number
+  completedIncome: number | null
+  walkInCount: number
 }
 
 function AgendaSummary({
@@ -12,6 +13,7 @@ function AgendaSummary({
   appointments,
   estimatedIncome,
   completedIncome,
+  walkInCount,
 }: AgendaSummaryProps) {
   return (
     <section className="agenda-summary">
@@ -31,7 +33,14 @@ function AgendaSummary({
 
         <span className="agenda-summary-dot">·</span>
 
-        <span>${completedIncome} realizados</span>
+        <span>{completedIncome === null ? 'Total realizado pendiente' : `$${completedIncome} realizados`}</span>
+
+        {walkInCount > 0 && (
+          <>
+            <span className="agenda-summary-dot">·</span>
+            <span>{walkInCount} {walkInCount === 1 ? 'servicio sin cita' : 'servicios sin cita'}</span>
+          </>
+        )}
       </div>
     </section>
   )

@@ -1,0 +1,15 @@
+.walk-in-fields {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.walk-in-fields > p {
+  margin: 0 0 var(--space-3);
+}
+
+.walk-in-fields button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

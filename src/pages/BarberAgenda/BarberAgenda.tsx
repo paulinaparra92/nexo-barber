@@ -1,16 +1,28 @@
 
 import PageContainer from '../../components/layout/PageContainer/PageContainer'
 import { useEffect, useRef, useState } from 'react'
-import { getAppointmentsByDate } from '../../services/barberAgendaService'
+import { getAppointmentsByDate, type AgendaAppointment } from '../../services/barberAgendaService'
 import AppointmentCard from '../../components/ui/AppointmentCard/AppointmentCard'
 import AgendaSummary from '../../components/ui/AgendaSummary/AgendaSummary'
 import { getActiveBarbers } from '../../services/barberService'
 import './BarberAgenda.css'
 import { updateAppointmentStatus } from '../../services/appointmentService'
 import { supabase } from '../../lib/supabase'
+import { getWalkInSalesByDate } from '../../services/walkInSalesService'
+import { getBookingClock } from '../../utils/bookingTime'
 
 type BarberAgendaProps = {
   currentBarberName: string
+  currentBarberId: string
+  barbershopId: string | null
+  canRecordWalkIn: boolean
+  initialSelection: { barberId: string; date: string } | null
+  onNewWalkIn: (context: {
+    barberId: string
+    barberName: string
+    clientLookupBarberIds: string[]
+    date: string
+  }) => void
   role: 'partner' | 'barber'
   onNewAppointment: (date: string) => void
   onEditAppointment: (appointmentId: string) => void
@@ -18,14 +30,22 @@ type BarberAgendaProps = {
 
 function BarberAgenda({
   currentBarberName,
+  currentBarberId,
+  barbershopId,
+  canRecordWalkIn,
+  initialSelection,
+  onNewWalkIn,
   role,
   onNewAppointment,
   onEditAppointment,
 }: BarberAgendaProps) {
 
-  const [appointments, setAppointments] = useState<any[]>([])
-  const [barbers, setBarbers] = useState<any[]>([])
-  const [selectedBarber, setSelectedBarber] = useState(currentBarberName)
+  const [appointments, setAppointments] = useState<AgendaAppointment[]>([])
+  const [barbers, setBarbers] = useState<Awaited<ReturnType<typeof getActiveBarbers>>>([])
+  const [selectedBarberId, setSelectedBarberId] = useState(initialSelection?.barberId ?? currentBarberId ?? '')
+  const selectedBarberName = selectedBarberId === currentBarberId
+    ? currentBarberName
+    : barbers.find(barber => barber.id === selectedBarberId)?.name ?? ''
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null)
   const [isCreatingReviewInvitation, setIsCreatingReviewInvitation] =
     useState(false)
@@ -33,39 +53,57 @@ function BarberAgenda({
   const selectedAppointment = appointments.find(
     (appointment) => appointment.id === selectedAppointmentId
   )
-  const [selectedDate, setSelectedDate] = useState(() => {
-    const today = new Date()
-    const year = today.getFullYear()
-    const month = String(today.getMonth() + 1).padStart(2, '0')
-    const day = String(today.getDate()).padStart(2, '0')
-
-    return `${year}-${month}-${day}`
-  })
+  const [selectedDate, setSelectedDate] = useState(() => initialSelection?.date ?? getBookingClock().date)
   const dateInputRef = useRef<HTMLInputElement>(null)
+  const agendaKey = `${selectedBarberId}/${selectedDate}`
+  const [walkInResult, setWalkInResult] = useState<{
+    key: string
+    sales: Awaited<ReturnType<typeof getWalkInSalesByDate>> | null
+  } | null>(null)
+  const walkInSales = walkInResult?.key === agendaKey ? walkInResult.sales ?? [] : []
+  const walkInError = walkInResult?.key === agendaKey && walkInResult.sales === null
 
   useEffect(() => {
-    async function loadAgenda() {
-      const barberData = await getActiveBarbers()
-      setBarbers(barberData)
+    let active = true
 
-
-
-      if (!selectedBarber) {
-        setAppointments([])
-        return
-      }
-
-      const data = await getAppointmentsByDate(
-        selectedBarber,
-        selectedDate
-      )
-
-      setAppointments(data)
+    if (role === 'partner') {
+      getActiveBarbers(barbershopId ?? undefined).then(data => {
+        if (active) setBarbers(data)
+      })
     }
 
-    loadAgenda()
-  }, [selectedBarber, selectedDate])
+    return () => { active = false }
+  }, [role, barbershopId])
 
+  useEffect(() => {
+    if (!selectedBarberId) return
+    let active = true
+
+    getAppointmentsByDate(selectedBarberId, selectedDate).then(data => {
+      if (active) setAppointments(data)
+    })
+
+    if (canRecordWalkIn) {
+      getWalkInSalesByDate(selectedBarberId, selectedDate)
+        .then(sales => {
+          if (active) setWalkInResult({ key: agendaKey, sales })
+        })
+        .catch(() => {
+          if (active) setWalkInResult({ key: agendaKey, sales: null })
+        })
+    }
+
+    return () => { active = false }
+  }, [agendaKey, selectedBarberId, selectedDate, canRecordWalkIn])
+
+  function selectAgenda(date: string, barberId: string) {
+    if (date === selectedDate && barberId === selectedBarberId) return
+    setAppointments([])
+    setWalkInResult(null)
+    setSelectedAppointmentId(null)
+    setSelectedDate(date)
+    setSelectedBarberId(barberId)
+  }
 
   async function handleCreateReviewInvitation() {
     if (!selectedAppointmentId) return
@@ -183,7 +221,7 @@ function BarberAgenda({
     setSelectedAppointmentId(null)
   }
 
-  function openWhatsapp(appointment: any) {
+  function openWhatsapp(appointment: AgendaAppointment) {
     const cleanNumber = appointment.whatsapp.replace(/\D/g, '')
 
     const fullNumber =
@@ -244,9 +282,9 @@ Síguenos en nuestras redes:
     (total, appointment) =>
       total + Number(appointment.price ?? 0),
     0
-  )
+  ) + walkInSales.reduce((total, sale) => total + Number(sale.price), 0)
 
-
+  const waitingForWalkInSales = canRecordWalkIn && Boolean(selectedBarberId) && walkInResult?.key !== agendaKey
 
   function formatTime(time: string) {
     const [hours, minutes] = time.split(':').map(Number)
@@ -270,7 +308,7 @@ Síguenos en nuestras redes:
       .toISOString()
       .split('T')[0]
 
-    setSelectedDate(newDate)
+    selectAgenda(newDate, selectedBarberId)
   }
 
   function formatSelectedDate(date: string) {
@@ -294,10 +332,11 @@ Síguenos en nuestras redes:
 
 
         <AgendaSummary
-          barberName={selectedBarber}
+          barberName={selectedBarberName}
           appointments={activeAppointments.length}
           estimatedIncome={estimatedIncome}
-          completedIncome={completedIncome}
+          completedIncome={waitingForWalkInSales || walkInError ? null : completedIncome}
+          walkInCount={walkInSales.length}
         />
 
 
@@ -326,7 +365,7 @@ Síguenos en nuestras redes:
               value={selectedDate}
               onChange={(e) => {
                 if (e.target.value) {
-                  setSelectedDate(e.target.value)
+                  selectAgenda(e.target.value, selectedBarberId)
                 }
               }}
             />
@@ -345,15 +384,15 @@ Síguenos en nuestras redes:
           <div className="agenda-barber-selector">
             {role === 'partner' && (
               <select
-                value={selectedBarber}
-                onChange={(e) => setSelectedBarber(e.target.value)}
+                value={selectedBarberId}
+                onChange={(e) => selectAgenda(selectedDate, e.target.value)}
               >
                 <option value="">Selecciona un barbero</option>
 
                 {barbers.map((barber) => (
                   <option
                     key={barber.id}
-                    value={barber.name}
+                    value={barber.id}
                   >
                     {barber.name}
                   </option>
@@ -361,13 +400,31 @@ Síguenos en nuestras redes:
               </select>
             )}
           </div>
-          <button
-            type="button"
-            className="new-appointment-button"
-            onClick={() => onNewAppointment(selectedDate)}
-          >
-            + Nueva cita
-          </button>
+          <div className="agenda-actions">
+            <button
+              type="button"
+              className="new-appointment-button"
+              onClick={() => onNewAppointment(selectedDate)}
+            >
+              + Nueva cita
+            </button>
+            {canRecordWalkIn && selectedBarberName && (
+              <button
+                type="button"
+                className="new-appointment-button walk-in-button"
+                onClick={() => onNewWalkIn({
+                  barberId: selectedBarberId,
+                  barberName: selectedBarberName,
+                  clientLookupBarberIds: role === 'partner'
+                    ? [...new Set([selectedBarberId, ...barbers.map(barber => barber.id)])]
+                    : [selectedBarberId],
+                  date: selectedDate,
+                })}
+              >
+                + Servicio sin cita
+              </button>
+            )}
+          </div>
         </div>
 
 
@@ -399,6 +456,27 @@ Síguenos en nuestras redes:
 
           </div>)}
 
+
+        {!selectedAppointment && walkInError && (
+          <p role="status">No se pudieron cargar los servicios sin cita.</p>
+        )}
+
+        {!selectedAppointment && walkInSales.length > 0 && (
+          <section className="walk-in-history" aria-label="Servicios sin cita">
+            <h2>Servicios sin cita</h2>
+            <ul>
+              {walkInSales.map(sale => (
+                <li key={sale.id}>
+                  <div>
+                    <strong>{sale.client_name ?? 'Cliente sin cita'}</strong>
+                    <span>{sale.service_name} · {formatTime(sale.service_time)}</span>
+                  </div>
+                  <strong>${sale.price}</strong>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {selectedAppointment && (
           <div className="appointment-detail">

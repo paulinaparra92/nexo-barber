@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Login from './pages/Login/Login'
 import {
   getCurrentProfile,
@@ -23,6 +23,8 @@ import ReviewManagement from './pages/ReviewManagement/ReviewManagement'
 import BarbershopLogo from './components/ui/BarbershopLogo'
 import { useBarbershopDetails } from './hooks/useBarbershopDetails'
 
+const WalkInSale = lazy(() => import('./pages/WalkInSale/WalkInSale'))
+
 type ProfileBarber = {
   name: string
   barbershop_id: string | null
@@ -42,11 +44,19 @@ function App() {
   const [view, setView] = useState<
     'agenda' |
     'newAppointment' |
+    'walkInSale' |
     'myAccount' |
     'barberManagement' |
     'pageSettings' |
     'reviewManagement'
   >('agenda')
+  const [walkInContext, setWalkInContext] = useState<{
+    barberId: string
+    barberName: string
+    clientLookupBarberIds: string[]
+    date: string
+  } | null>(null)
+  const [walkInReturn, setWalkInReturn] = useState<{ barberId: string; date: string } | null>(null)
   const [newAppointmentDate, setNewAppointmentDate] = useState<string | null>(null)
   const [editingAppointmentId, setEditingAppointmentId] =
     useState<string | null>(null)
@@ -87,6 +97,8 @@ function App() {
     const success = await logout()
 
     if (success) {
+      setWalkInContext(null)
+      setWalkInReturn(null)
       setView('agenda')
       setProfile(null)
     }
@@ -275,13 +287,24 @@ function App() {
       {view === 'agenda' && (
         <BarberAgenda
           currentBarberName={barberName ?? ''}
+          currentBarberId={profile.barber_id}
           role={profile.role}
+          barbershopId={profile.barbershop_id}
+          canRecordWalkIn={profile.active && Boolean(profile.barbershop_id)}
+          initialSelection={walkInReturn}
+          onNewWalkIn={(context) => {
+            setWalkInContext(context)
+            setWalkInReturn({ barberId: context.barberId, date: context.date })
+            setView('walkInSale')
+          }}
           onNewAppointment={(date) => {
+            setWalkInReturn(null)
             setEditingAppointmentId(null)
             setNewAppointmentDate(date)
             setView('newAppointment')
           }}
           onEditAppointment={(appointmentId) => {
+            setWalkInReturn(null)
             setEditingAppointmentId(appointmentId)
             setView('newAppointment')
           }}
@@ -298,6 +321,26 @@ function App() {
           initialDate={newAppointmentDate}
           onSaved={() => setView('agenda')}
         />
+      )}
+
+      {view === 'walkInSale' && walkInContext && (
+        <Suspense fallback={<p role="status">Cargando formulario…</p>}>
+          <WalkInSale
+            barberId={walkInContext.barberId}
+            barberName={walkInContext.barberName}
+            clientLookupBarberIds={walkInContext.clientLookupBarberIds}
+            initialDate={walkInContext.date}
+            onBack={() => {
+              setWalkInContext(null)
+              setView('agenda')
+            }}
+            onSaved={(date) => {
+              setWalkInReturn({ barberId: walkInContext.barberId, date })
+              setWalkInContext(null)
+              setView('agenda')
+            }}
+          />
+        </Suspense>
       )}
 
       {view === 'myAccount' && (
