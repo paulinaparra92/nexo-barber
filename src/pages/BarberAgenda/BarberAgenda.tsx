@@ -1,7 +1,12 @@
 
 import PageContainer from '../../components/layout/PageContainer/PageContainer'
 import { useEffect, useRef, useState } from 'react'
-import { getAppointmentsByDate, type AgendaAppointment } from '../../services/barberAgendaService'
+import {
+  getAppointmentsByDate,
+  getWhatsAppConfirmationStatuses,
+  type AgendaAppointment,
+} from '../../services/barberAgendaService'
+import type { WhatsAppConfirmationStatus } from '../../types/appointment'
 import AppointmentCard from '../../components/ui/AppointmentCard/AppointmentCard'
 import AgendaSummary from '../../components/ui/AgendaSummary/AgendaSummary'
 import { getActiveBarbers } from '../../services/barberService'
@@ -41,6 +46,13 @@ function BarberAgenda({
 }: BarberAgendaProps) {
 
   const [appointments, setAppointments] = useState<AgendaAppointment[]>([])
+  const [whatsAppConfirmations, setWhatsAppConfirmations] = useState<{
+    source: AgendaAppointment[]
+    statuses: Record<string, WhatsAppConfirmationStatus>
+  } | null>(null)
+  const confirmationStatuses = whatsAppConfirmations?.source === appointments
+    ? whatsAppConfirmations.statuses
+    : {}
   const [barbers, setBarbers] = useState<Awaited<ReturnType<typeof getActiveBarbers>>>([])
   const [selectedBarberId, setSelectedBarberId] = useState(initialSelection?.barberId ?? currentBarberId ?? '')
   const selectedBarberName = selectedBarberId === currentBarberId
@@ -95,6 +107,27 @@ function BarberAgenda({
 
     return () => { active = false }
   }, [agendaKey, selectedBarberId, selectedDate, canRecordWalkIn])
+
+  useEffect(() => {
+    const ids = appointments.filter(appointment => appointment.status === 'confirmed').map(appointment => appointment.id)
+    if (ids.length === 0) return
+
+    let request: AbortController | undefined
+    async function loadConfirmations() {
+      request?.abort()
+      const controller = new AbortController()
+      request = controller
+      const statuses = await getWhatsAppConfirmationStatuses(ids, controller.signal)
+      if (!controller.signal.aborted) setWhatsAppConfirmations({ source: appointments, statuses })
+    }
+
+    void loadConfirmations()
+    window.addEventListener('focus', loadConfirmations)
+    return () => {
+      request?.abort()
+      window.removeEventListener('focus', loadConfirmations)
+    }
+  }, [appointments])
 
   function selectAgenda(date: string, barberId: string) {
     if (date === selectedDate && barberId === selectedBarberId) return
@@ -448,6 +481,7 @@ Síguenos en nuestras redes:
                 service={appointment.service}
                 price={Number(appointment.price ?? 0)}
                 status={appointment.status}
+                whatsAppConfirmation={confirmationStatuses[appointment.id]}
                 onClick={(id) => {
                   setSelectedAppointmentId(id)
                 }}

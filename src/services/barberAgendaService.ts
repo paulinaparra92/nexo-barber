@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase'
+import type { WhatsAppConfirmationStatus } from '../types/appointment'
 
 export type AgendaAppointment = {
   id: string
@@ -29,4 +30,24 @@ export async function getAppointmentsByDate(
   }
 
   return data
+}
+export async function getWhatsAppConfirmationStatuses(
+  appointmentIds: string[],
+  signal: AbortSignal
+): Promise<Record<string, WhatsAppConfirmationStatus>> {
+  if (appointmentIds.length === 0) return {}
+
+  const { data, error } = await supabase
+    .from('appointment_whatsapp_reminders')
+    .select('appointment_id, sent_at, confirmed_at')
+    .in('appointment_id', appointmentIds)
+    .abortSignal(signal)
+
+  if (error) return {}
+
+  return Object.fromEntries(
+    data
+      .filter(reminder => reminder.sent_at)
+      .map(reminder => [reminder.appointment_id, reminder.confirmed_at ? 'confirmed' : 'pending'])
+  )
 }

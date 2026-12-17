@@ -8,3 +8,4 @@ export type Appointment = {
   time: string
   status: AppointmentStatus
 }
+export type WhatsAppConfirmationStatus = 'pending' | 'confirmed'

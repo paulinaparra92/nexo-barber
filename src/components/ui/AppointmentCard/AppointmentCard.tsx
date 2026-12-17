@@ -1,3 +1,4 @@
+import type { WhatsAppConfirmationStatus } from '../../../types/appointment'
 import './AppointmentCard.css'
 
 type AppointmentCardProps = {
@@ -7,6 +8,7 @@ type AppointmentCardProps = {
   service: string
   price: number
   status: string
+  whatsAppConfirmation?: WhatsAppConfirmationStatus
   onClick: (id: string) => void
 }
 const formatTime = (time: string) => {
@@ -26,6 +28,7 @@ function AppointmentCard({
   service,
   price,
   status,
+  whatsAppConfirmation,
   onClick,
 }: AppointmentCardProps) {
   return (
@@ -54,6 +57,12 @@ function AppointmentCard({
       <strong className="appointment-price">
         ${price}
       </strong>
+
+      {status === 'confirmed' && whatsAppConfirmation && (
+        <span className={`appointment-whatsapp-confirmation ${whatsAppConfirmation}`}>
+          {whatsAppConfirmation === 'confirmed' ? 'Confirmada por el cliente' : 'Pendiente de confirmar'}
+        </span>
+      )}
 
     </div>
   )
