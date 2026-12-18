@@ -1,283 +1,254 @@
-function Privacy() {
+import LegalPage from '../../components/legal/LegalPage'
+import { legalContact, legalMailto } from '../../components/legal/legalContact'
+
+export default function Privacy() {
   return (
-    <main
-      style={{
-        maxWidth: '850px',
-        margin: '0 auto',
-        padding: '48px 24px',
-        lineHeight: 1.7,
-      }}
-    >
-      <h1>Política de Privacidad de Nexo Barber</h1>
-
+    <LegalPage route="/privacy" title="Política de Privacidad de Nexo Barber">
       <p>
-        <strong>Última actualización:</strong> 2 de septiembre de 2026
+        Este aviso de privacidad integral explica cómo Nexo Barber trata
+        información personal al proporcionar su plataforma de gestión de citas,
+        servicios, barberos y horarios, así como sus integraciones con Google
+        Calendar y WhatsApp Business cuando están habilitadas.
       </p>
 
+      <h2>1. Identidad y domicilio del responsable</h2>
+      <div className="nexo-legal__contact">
+        <p><strong>{legalContact.responsible}</strong>, quien opera Nexo Barber.</p>
+        <p>{legalContact.address}.</p>
+        <p>Contacto de privacidad: <a href={legalMailto('Solicitud de privacidad')}>{legalContact.email}</a></p>
+      </div>
       <p>
-        Nexo Barber es una plataforma de gestión para barberías que permite
-        administrar citas, servicios, barberos, horarios y otras funciones
-        relacionadas con la operación del negocio.
+        Nexo es responsable de los datos que trata para su propia administración,
+        seguridad, soporte y relación con los usuarios. Respecto de las citas y
+        datos de clientes que las barberías administran para sus propios
+        servicios, la barbería determina sus finalidades y Nexo actúa como
+        encargado cuando procesa esos datos siguiendo sus instrucciones.
       </p>
 
-      <p>
-        Esta Política de Privacidad explica qué información puede procesar
-        Nexo Barber, cómo se utiliza y cómo se maneja la información obtenida
-        cuando un usuario conecta voluntariamente su cuenta de Google Calendar.
-      </p>
-
-      <h2>1. Información que procesa Nexo Barber</h2>
-
-      <p>
-        Para proporcionar sus funciones, Nexo Barber puede procesar las
-        siguientes categorías de información:
-      </p>
-
+      <h2>2. Información que procesa Nexo Barber</h2>
       <ul>
-        <li>Datos necesarios para administrar las cuentas de los usuarios.</li>
-        <li>Nombre e información de los barberos.</li>
-        <li>Servicios ofrecidos por la barbería.</li>
-        <li>Horarios y disponibilidad de los barberos.</li>
-        <li>Información relacionada con las citas.</li>
+        <li>Datos de identificación y contacto de usuarios, barberos y clientes, incluidos nombre, correo y teléfono cuando corresponda.</li>
+        <li>Información de cuenta, perfil, acceso, permisos y actividad necesaria para administrar y proteger el servicio.</li>
+        <li>Datos de citas: barbería, barbero, servicio, fecha, hora, precio, estado y otros datos necesarios para gestionar la reservación.</li>
+        <li>Servicios ofrecidos, horarios, disponibilidad y datos comerciales necesarios para operar la barbería.</li>
+        <li>Datos que las personas decidan publicar, como fotografías de trabajos, imágenes de perfil y reseñas, según las funciones habilitadas.</li>
+        <li>Información técnica de integraciones autorizadas, mensajes y respuestas vinculados con citas, según se explica en este aviso.</li>
       </ul>
-
       <p>
-        La información de una cita puede incluir el nombre del cliente,
-        número de contacto, servicio solicitado, fecha, hora, barbero
-        seleccionado, estado de la cita y otros datos necesarios para
-        administrar la reservación.
+        Nexo no solicita datos personales sensibles como parte del flujo habitual
+        de reserva. No se deben introducir datos de salud, identificaciones
+        oficiales, contraseñas ni datos de tarjetas en los campos de citas o
+        mensajes de atención.
       </p>
 
-      <h2>2. Finalidades del tratamiento de la información</h2>
-
-      <p>
-        Nexo Barber utiliza esta información únicamente para proporcionar las
-        funciones de la plataforma, incluyendo:
-      </p>
-
+      <h2>3. Finalidades del tratamiento</h2>
+      <p>Las finalidades necesarias para prestar el servicio incluyen:</p>
       <ul>
-        <li>Registrar y administrar citas.</li>
-        <li>Gestionar servicios y disponibilidad.</li>
-        <li>Organizar la agenda de los barberos.</li>
-        <li>Permitir la operación y administración de la barbería.</li>
-        <li>
-          Proporcionar las integraciones que el usuario decida activar,
-          incluyendo Google Calendar.
-        </li>
-        <li>Mantener la seguridad y funcionamiento de la plataforma.</li>
+        <li>Registrar y administrar cuentas, citas, servicios, precios y disponibilidad.</li>
+        <li>Organizar agendas y permitir a las barberías operar y atender solicitudes de sus clientes.</li>
+        <li>Brindar soporte, proteger la plataforma y atender obligaciones legales y administrativas aplicables.</li>
       </ul>
-
-      <h2>3. Información de Google a la que accede Nexo Barber</h2>
-
       <p>
-        La conexión con Google Calendar es opcional. Nexo Barber solamente
-        accede a información de Google cuando el usuario decide conectar su
-        cuenta y autoriza expresamente el acceso solicitado mediante la
-        pantalla de consentimiento de Google.
+        Las funciones opcionales que requieren autorización según corresponda
+        incluyen la conexión con Google Calendar, los avisos por WhatsApp
+        Business y la publicación voluntaria de reseñas o contenido. Rechazar
+        estas funciones opcionales no impide utilizar la gestión básica de citas.
+        Nexo no vende información personal ni la utiliza para publicidad dirigida.
       </p>
 
+      <h2>4. Información de Google a la que accede Nexo Barber</h2>
       <p>
-        Nexo Barber solicita permiso para acceder a eventos de Google Calendar
-        en calendarios propiedad del usuario.
+        La conexión con Google Calendar es opcional. Nexo solamente accede a
+        información de Google cuando el usuario conecta su cuenta y autoriza
+        expresamente el acceso solicitado mediante la pantalla de consentimiento
+        de Google.
+      </p>
+      <p>
+        Nexo solicita permiso para acceder a eventos de Google Calendar en
+        calendarios propiedad del usuario. Este acceso permite consultar la
+        información necesaria de los eventos y crear, actualizar o eliminar
+        eventos relacionados con las citas administradas desde Nexo.
       </p>
 
-      <p>
-        Este acceso permite a Nexo Barber consultar la información necesaria
-        de los eventos y crear, actualizar o eliminar eventos relacionados con
-        las citas administradas desde la plataforma.
-      </p>
-
-      <h2>4. Cómo utiliza Nexo Barber los datos de Google Calendar</h2>
-
+      <h2>5. Cómo utiliza Nexo los datos de Google Calendar</h2>
       <p>
         Los datos obtenidos mediante Google Calendar se utilizan exclusivamente
-        para proporcionar la función de sincronización de agenda solicitada
-        por el usuario.
+        para proporcionar la sincronización de agenda solicitada por el usuario.
+        Cuando una cita de Nexo se crea, modifica o cancela, la plataforma puede
+        crear, actualizar o eliminar el evento correspondiente en el calendario
+        conectado. Nexo no utiliza estos datos para publicidad, marketing
+        dirigido, perfiles publicitarios, evaluación crediticia ni venta de
+        información.
+      </p>
+
+      <h2>6. Información de autorización de Google</h2>
+      <p>
+        Para mantener activa la integración, Nexo puede almacenar información
+        de autorización OAuth y los tokens necesarios para realizar exclusivamente
+        las operaciones autorizadas por el usuario. Nexo no solicita ni almacena
+        la contraseña de su cuenta de Google.
+      </p>
+
+      <h2>7. Notificaciones y respuestas por WhatsApp</h2>
+      <p>
+        Cuando una barbería tenga habilitada la integración y el destinatario haya
+        autorizado recibir mensajes, Nexo podrá utilizar WhatsApp Business de
+        Meta para enviar avisos de registro de citas, recordatorios y mensajes
+        relacionados con confirmaciones, cambios o cancelaciones. Algunas
+        funciones pueden estar disponibles inicialmente en modalidad de prueba.
+      </p>
+      <p>
+        Para proporcionar esta función podremos procesar el número del
+        destinatario, nombre, barbería, barbero, servicio, fecha y hora de cita
+        cuando sean necesarios para el mensaje, así como identificadores de
+        mensajes, estados de envío o entrega y respuestas relacionadas con la
+        reservación. La información pertinente podrá comunicarse a la barbería
+        para gestionar la cita. El tratamiento por WhatsApp también está sujeto a
+        sus propias condiciones y política de privacidad.
+      </p>
+      <p>
+        El destinatario podrá retirar su autorización o pedir que cesen los
+        mensajes mediante su barbería o escribiendo a
+        {' '}<a href={legalMailto('Solicitud de dejar de recibir mensajes de WhatsApp')}>{legalContact.email}</a>.
+        La solicitud de dejar de recibir mensajes no cancela por sí sola una cita.
+      </p>
+
+      <h2>8. Almacenamiento y seguridad de la información</h2>
+      <p>
+        Nexo utiliza infraestructura tecnológica y medidas técnicas y
+        administrativas destinadas a proteger la información contra el acceso,
+        modificación, divulgación o uso no autorizado, y a limitar el acceso a
+        los componentes necesarios para prestar el servicio.
+      </p>
+      <p>
+        Las credenciales y tokens de las integraciones no se incluyen en código
+        público ni se proporcionan directamente a los clientes de las barberías.
       </p>
 
       <p>
-        Por ejemplo, cuando una cita es creada o modificada en Nexo Barber,
-        la plataforma puede crear o actualizar el evento correspondiente en el
-        calendario conectado. Cuando corresponda, también puede eliminar el
-        evento relacionado con una cita.
+        Si ocurre una vulneración de seguridad, Nexo adoptará medidas
+        para contenerla, evaluar su alcance y reducir sus consecuencias.
+        Cuando actúe como responsable y la vulneración afecte
+        significativamente los derechos de las personas titulares,
+        realizará la notificación inmediata prevista por la legislación
+        aplicable. Cuando trate información por cuenta de una barbería,
+        le informará del incidente sin demora indebida y colaborará con
+        ella en las acciones y notificaciones que correspondan.
       </p>
-
       <p>
-        Nexo Barber no utiliza los datos obtenidos mediante Google Calendar
-        para publicidad, marketing dirigido, creación de perfiles
-        publicitarios, evaluación crediticia ni venta de información.
+        Para reportar un incidente de privacidad o seguridad puedes
+        comunicarte a
+        {' '}<a href={legalMailto('Reporte de privacidad o seguridad')}>{legalContact.email}</a>.
+        No envíes contraseñas ni credenciales por correo.
       </p>
 
-      <h2>5. Información de autorización de Google</h2>
-
+      <h2>9. Compartición y transferencia de información</h2>
       <p>
-        Para mantener activa la integración con Google Calendar, Nexo Barber
-        puede almacenar información técnica de autorización proporcionada
-        mediante OAuth, incluyendo tokens necesarios para mantener la conexión
-        autorizada por el usuario.
+        Nexo no vende, alquila ni comercializa información personal ni datos
+        obtenidos de las APIs de Google. Para prestar sus servicios puede
+        utilizar proveedores como Supabase (datos y autenticación), Cloudflare
+        (alojamiento y entrega de la plataforma), Google (calendario autorizado)
+        y Meta (WhatsApp Business). Estos servicios pueden procesar información
+        en México o en otros países.
       </p>
-
       <p>
-        Estas credenciales de autorización se utilizan exclusivamente para
-        realizar las operaciones de Google Calendar que el usuario haya
-        autorizado.
+        El procesamiento y las comunicaciones de datos se limitan a lo necesario
+        para las funciones descritas, la operación y seguridad de la plataforma
+        y el cumplimiento de obligaciones aplicables. Se solicitará el
+        consentimiento cuando sea exigible. Nexo no transfiere datos obtenidos
+        de Google a plataformas publicitarias, corredores de datos ni
+        revendedores de información.
       </p>
 
+      <h2>10. Uso limitado de los datos de Google</h2>
       <p>
-        Nexo Barber no solicita ni almacena la contraseña de la cuenta de
-        Google del usuario.
+        Nexo limita la utilización de datos obtenidos mediante las APIs de Google
+        a las funciones visibles de Google Calendar que el usuario solicite y
+        autorice. Nexo no utiliza estos datos para desarrollar, mejorar o entrenar
+        modelos generalizados de inteligencia artificial o aprendizaje automático.
       </p>
-
-      <h2>6. Almacenamiento y seguridad de la información</h2>
-
       <p>
-        Nexo Barber utiliza infraestructura tecnológica para almacenar y
-        procesar la información necesaria para proporcionar el servicio.
+        El uso y la transferencia de información recibida de las APIs de Google
+        se rigen por la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        incluidos sus requisitos de uso limitado (Limited Use).
       </p>
 
+      <h2>11. Conservación y eliminación de información</h2>
       <p>
-        Se aplican medidas técnicas y administrativas destinadas a proteger
-        la información contra acceso, modificación, divulgación o uso no
-        autorizado y a limitar el acceso a los componentes necesarios para
-        operar la plataforma.
+        Nexo conserva la información durante el tiempo necesario para prestar el
+        servicio, mantener su seguridad y cumplir las obligaciones aplicables.
+        Cuando corresponda, la información será bloqueada, eliminada o
+        anonimizada. La conservación temporal de ciertos datos puede ser
+        necesaria por obligaciones legales, atención de reclamaciones,
+        seguridad o integridad de respaldos.
       </p>
-
       <p>
-        Las credenciales y tokens utilizados para las integraciones no se
-        incluyen en código público ni se proporcionan directamente a los
-        clientes de la barbería.
+        Las solicitudes de eliminación se atienden mediante el procedimiento
+        descrito en <a href="/eliminacion-de-datos">Eliminación de datos</a>.
       </p>
 
-      <h2>7. Compartición y transferencia de información</h2>
-
+      <h2>12. Desconexión de Google Calendar</h2>
       <p>
-        Nexo Barber no vende, alquila ni comercializa información personal ni
-        información obtenida mediante las APIs de Google.
+        El usuario puede desconectar Google Calendar desde Nexo cuando la opción
+        esté habilitada o revocar el acceso directamente desde la
+        {' '}<a href="https://myaccount.google.com/connections">configuración de conexiones de su cuenta de Google</a>.
+        La revocación impide nuevas operaciones con esa autorización.
       </p>
-
       <p>
-        La información puede ser procesada mediante proveedores de
-        infraestructura tecnológica cuando sea necesario para operar Nexo
-        Barber, almacenar información, mantener la seguridad o proporcionar
-        las funciones solicitadas por el usuario.
+        También puede solicitar la eliminación de las credenciales almacenadas
+        por Nexo. Desconectar la integración no elimina automáticamente eventos
+        que ya existen en su calendario ni otras copias en servicios externos.
       </p>
 
+      <h2>13. Derechos ARCO, revocación y limitación de uso</h2>
       <p>
-        Dicho procesamiento se limita a lo necesario para proporcionar y
-        mantener las funciones de Nexo Barber.
+        La persona titular o su representante puede solicitar acceso,
+        rectificación, cancelación u oposición al tratamiento de sus datos
+        personales (derechos ARCO), revocar su consentimiento cuando proceda
+        o solicitar una limitación del uso o divulgación de sus datos.
       </p>
-
       <p>
-        Nexo Barber no transfiere datos de Google a plataformas publicitarias,
-        corredores de datos o revendedores de información.
+        Envía tu solicitud a <a href={legalMailto('Solicitud de derechos ARCO')}>{legalContact.email}</a>,
+        indicando tu nombre, un medio para recibir respuesta, el derecho que
+        deseas ejercer, los datos a los que se refiere la solicitud cuando
+        corresponda y la información que facilite localizarlos. Se te indicará
+        cómo acreditar tu identidad o representación de forma segura y, para
+        una rectificación, qué documentación de apoyo se requiere.
       </p>
-
-      <h2>8. Uso limitado de los datos obtenidos mediante Google</h2>
-
       <p>
-        El uso que Nexo Barber realiza de la información recibida de las APIs
-        de Google se limita a proporcionar o mejorar las funciones visibles de
-        Google Calendar que el usuario haya solicitado y autorizado.
+        Las solicitudes serán atendidas en los términos y plazos previstos por
+        la Ley Federal de Protección de Datos Personales en Posesión de los
+        Particulares. Si la barbería es responsable de los datos, Nexo
+        colaborará con ella para tramitar la solicitud que le corresponda.
+        Puedes consultar el procedimiento en <a href="/eliminacion-de-datos">Eliminación de datos</a>.
       </p>
 
+      <h2>14. Datos de los clientes de las barberías</h2>
       <p>
-        Nexo Barber no utiliza información obtenida mediante las APIs de
-        Google para desarrollar, mejorar o entrenar modelos generalizados de
-        inteligencia artificial o aprendizaje automático.
+        Las barberías pueden registrar información de sus clientes para
+        administrar citas y proporcionar sus servicios. Cada barbería debe
+        informar a sus clientes del tratamiento, obtener las autorizaciones
+        correspondientes y utilizar los datos conforme a la normativa
+        aplicable. Los clientes pueden contactar a su barbería o a Nexo para
+        ejercer sus derechos.
       </p>
 
+      <h2>15. Cambios a esta política</h2>
       <p>
-        El uso y transferencia de información recibida de las APIs de Google
-        se realiza de acuerdo con la Google API Services User Data Policy,
-        incluidos sus requisitos de Limited Use.
+        Esta política podrá actualizarse cuando cambien las funciones,
+        integraciones, prácticas de tratamiento o requisitos aplicables.
+        Las versiones actualizadas se publicarán en esta página, identificadas
+        por su fecha. Cuando corresponda, se informarán los cambios por los
+        medios de contacto disponibles y se solicitará un nuevo consentimiento.
       </p>
 
-      <h2>9. Conservación y eliminación de información</h2>
-
+      <h2>16. Contacto</h2>
       <p>
-        Nexo Barber conserva la información durante el tiempo necesario para
-        proporcionar las funciones de la plataforma, mantener su seguridad y
-        cumplir las obligaciones aplicables.
+        Para consultas de privacidad, solicitudes de derechos o eliminación de
+        información, comunícate a
+        {' '}<a href={legalMailto('Consulta de privacidad')}>{legalContact.email}</a>.
+        Consulta también las <a href="/terms">Condiciones del Servicio</a>.
       </p>
-
-      <p>
-        Cuando la información deja de ser necesaria para estas finalidades,
-        podrá ser eliminada o anonimizada conforme a los procesos técnicos y
-        operativos correspondientes.
-      </p>
-
-      <h2>10. Desconexión de Google Calendar</h2>
-
-      <p>
-        El usuario puede desconectar su cuenta de Google Calendar de Nexo
-        Barber. Al desconectarla, Nexo Barber dejará de realizar nuevas
-        operaciones de sincronización utilizando esa autorización.
-      </p>
-
-      <p>
-        El usuario también puede revocar directamente el acceso concedido a
-        Nexo Barber desde la configuración de seguridad y conexiones de su
-        cuenta de Google.
-      </p>
-
-      <p>
-        Cuando la autorización deja de ser necesaria o es revocada, Nexo
-        Barber podrá eliminar la información de autorización almacenada
-        relacionada con dicha conexión.
-      </p>
-
-      <h2>11. Derechos y opciones del usuario</h2>
-
-      <p>
-        Los usuarios pueden solicitar información relacionada con sus datos,
-        así como solicitar su corrección o eliminación cuando corresponda.
-      </p>
-
-      <p>
-        Para realizar una solicitud relacionada con la privacidad o
-        eliminación de información, el usuario puede comunicarse mediante el
-        correo indicado al final de esta política.
-      </p>
-
-      <h2>12. Datos de los clientes de las barberías</h2>
-
-      <p>
-        Las barberías que utilizan Nexo Barber pueden registrar información de
-        sus clientes para administrar citas y proporcionar sus servicios.
-      </p>
-
-      <p>
-        Cada barbería es responsable de utilizar la información de sus
-        clientes de manera adecuada y conforme a las obligaciones que le
-        resulten aplicables.
-      </p>
-
-      <h2>13. Cambios a esta Política de Privacidad</h2>
-
-      <p>
-        Esta Política de Privacidad podrá actualizarse cuando cambien las
-        funciones de Nexo Barber, las integraciones utilizadas, las prácticas
-        de tratamiento de información o los requisitos aplicables.
-      </p>
-
-      <p>
-        La fecha de la última actualización se mostrará al inicio de esta
-        página.
-      </p>
-
-      <h2>14. Contacto</h2>
-
-      <p>
-        Para consultas, solicitudes de privacidad o solicitudes relacionadas
-        con la eliminación de información en Nexo Barber, puedes comunicarte
-        al correo:
-      </p>
-
-      <p>
-        <strong>paulinaparra92@gmail.com</strong>
-      </p>
-    </main>
+    </LegalPage>
   )
 }
-
-export default Privacy

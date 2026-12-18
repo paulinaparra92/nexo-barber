@@ -15,6 +15,7 @@ import { supabase } from './lib/supabase'
 import BarberManagement from './pages/BarberManagement/BarberManagement'
 import Privacy from './pages/Privacy/Privacy'
 import Terms from './pages/Terms/Terms'
+import DataDeletion from './pages/DataDeletion/DataDeletion'
 import Home from './pages/Home/Home'
 import BarbershopLanding from './pages/BarbershopLanding/BarbershopLanding'
 import Works from './pages/Works/Works'
@@ -39,6 +40,16 @@ type Profile = {
 }
 
 function App() {
+  // Las páginas legales son públicas y no requieren cargar la sesión.
+  const path = window.location.pathname.replace(/\/+$/, '')
+  if (path === '/privacy') return <Privacy />
+  if (path === '/terms') return <Terms />
+  if (path === '/eliminacion-de-datos' || path === '/data-deletion') return <DataDeletion />
+
+  return <NexoApp />
+}
+
+function NexoApp() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
   const [view, setView] = useState<
@@ -140,12 +151,6 @@ function App() {
 
   if (window.location.pathname === '/redes') {
     return <SocialLinks includeStaffSocialLinks={Boolean(profile)} />
-  }
-  if (window.location.pathname === '/privacy') {
-    return <Privacy />
-  }
-  if (window.location.pathname === '/terms') {
-    return <Terms />
   }
   if (window.location.pathname === '/home') {
     return <Home />
